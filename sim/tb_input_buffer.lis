@@ -1,0 +1,120 @@
+ ****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.              
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: sim/tb_input_buffer.sp                                            
+  Command line options: /RAID2/cad/synopsys/hspice/2020.03-sp2-2/hspice/linux64/hspice sim/tb_input_buffer.sp -o sim/tb_input_buffer
+  Start time: Sat Jun 27 21:56:26 2026
+ lic:  
+ lic: FLEXlm: SDK_12.6 
+ lic: USER:   es26mcs052           HOSTNAME: ee25 
+ lic: HOSTID: "d85ed3efc15f"       PID:      34218 
+ lic: Using FLEXlm license file: 
+ lic: 26585@lshc 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 14-jun-2027/2026.03 
+ lic: 527(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
+ lic:   
+1****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xbuf.                           input_buffer       1.00 
+        2 xbuf.xi1.                       inv                1.00 
+        3 xbuf.xi2.                       inv                1.00 
+  **info** (sim/tb_input_buffer.sp:19) DC voltage reset to initial transient source value in source 0:vin. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 15
+ file=sim/tb_input_buffer.pa0
+
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** operating point information tnom=  25.000 temp=  25.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+    node    =voltage      node    =voltage      node    =voltage
+
+ +0:in      =   0.      0:out     = 131.0143n 0:vdd     = 700.0000m
+ +0:vss     =   0.      1:mid     = 699.9998m
+
+ ******
+ * ------------------------------------------------------------------
+
+ ****** transient analysis tnom=  25.000 temp=  25.000 ******
+ vout_max= 708.2477m    at=   1.5830n
+             from=   0.            to=   3.0000n
+ vout_min=  -7.5130m    at=   2.1317n
+             from=   0.            to=   3.0000n
+ tpd_rise=  22.1249p  targ= 147.1249p   trig= 125.0000p
+ tpd_fall=  21.6923p  targ= 596.6923p   trig= 575.0000p
+ tr_out=  27.9520p  targ= 164.7961p   trig= 136.8441p
+ tf_out=  21.4736p  targ= 609.5640p   trig= 588.0904p
+
+          ***** job concluded
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: AMD EPYC 7713 64-Core Processor
+ cpu MHz	: 2000.000
+  
+ OS:
+ Linux version 3.10.0-1160.88.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) ) #1 SMP Tue Mar 7 15:41:52 UTC 2023
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :   256
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =       6 # elements   =       8
+  # resistors   =       0 # capacitors =       1 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       3
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =       4 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.01           1           2
+  transient          0.01        3001         637         249 rev=        57
+  readin             0.01
+  errchk             0.00
+  setup              0.01
+  output             0.00
+
+
+           peak memory used        400.84 megabytes
+           total cpu time            0.06 seconds
+           total elapsed time        0.19 seconds
+           job started at     21:56:26 06/27/2026
+           job ended   at     21:56:26 06/27/2026
+           job total runtime         0.19 seconds
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        0.11(s)
