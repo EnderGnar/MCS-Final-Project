@@ -284,6 +284,55 @@ Rtie soutb vss 1G
     C.write_file(os.path.join(C.CELLS, "output_latch.sp"), txt, "gen_cells")
 
 
+# ---------------------------------------------------------------------------
+# Task E: replica column
+# ---------------------------------------------------------------------------
+
+def gen_replica_column():
+    """Replica column for self-timed SAE generation (Task E).
+
+    Port order: wl_rep bl_rep done vdd vss
+
+    One 6T bitcell (same nfin as the real array) stores 0 so that bl_rep
+    discharges when wl_rep asserts -- identical to a real read.  A single
+    min-size inverter acts as a threshold comparator: done goes HIGH when
+    bl_rep drops below ~VDD/2.
+
+    The replica BL cap (C_BL_REP = 15 fF) is deliberately smaller than the
+    real BL cap (C_BL = 50 fF) so the discharge completes in ~200-300 ps at
+    TT, firing rep_done before the N_SAE delay chain (~300 ps) in control.sp.
+    Because the bitcell device is identical to the real array, the discharge
+    rate scales with PVT, so sae timing self-adjusts across all corners.
+
+    blb_rep is tied to VDD through 1 G to prevent a floating-node warning;
+    the stored-0 bitcell does not discharge blb_rep (access Txrep.Mar has
+    Vgs = 0 on its storage node side when q=0).
+
+    Testbench initialisation required (real precharge is external):
+      .ic V(<inst>.Xrep.q)=0 V(<inst>.Xrep.qb)=VDD  $ bitcell stores 0
+      .ic V(bl_rep)=VDD                               $ BL starts precharged
+    """
+    txt = """\
+* Replica column for self-timed SAE (Task E).  Ports: wl_rep bl_rep done vdd vss
+* One bitcell_6t stores 0: bl_rep discharges when wl_rep asserts (worst-case read).
+* Threshold: standard inverter, done=0 while bl_rep=VDD, done=1 when bl_rep<~VDD/2.
+* C_BL_REP (15 fF) << C_BL (50 fF): discharge ~3x faster -> fires rep_done before
+* the N_SAE fixed delay chain; PVT tracking preserved because bitcell device is
+* identical to the real array.
+.subckt replica_column wl_rep bl_rep done vdd vss
+* Active replica bitcell: stored-0 (init .ic q=0 qb=VDD in testbench / top-level)
+Xrep  bl_rep blb_rep wl_rep vdd vss  bitcell_6t
+* Replica BL load cap (15 fF; tune C_BL_REP in globals.inc for timing margin)
+Cbl_rep  bl_rep   vss  C_BL_REP
+* Tie blb_rep to VDD: no driver for blb_rep in stored-0 scenario; 1 G is negligible
+Rblb_rep blb_rep vdd 1G
+* Threshold detector: done = NOT(bl_rep) trips at ~VDD/2 -> HIGH when BL discharged
+Xdet  bl_rep  done  vdd vss  inv
+.ends
+"""
+    C.write_file(os.path.join(C.CELLS, "replica_column.sp"), txt, "gen_cells")
+
+
 def main():
     gen_inv()
     gen_input_buffer()
@@ -293,6 +342,7 @@ def main():
     gen_write_driver()
     gen_sense_amp()
     gen_output_latch()
+    gen_replica_column()
 
 
 if __name__ == "__main__":

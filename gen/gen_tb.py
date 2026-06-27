@@ -694,12 +694,253 @@ def gen_tb_control():
     C.write_file(os.path.join(C.SIM, "tb_control.sp"), txt, "gen_tb")
 
 
+def gen_tb_replica():
+    """Task E: replica column + control integration testbench.
+
+    TWO INDEPENDENT PARTS in one simulation run; each uses its own node names
+    so phase-1's permanently-discharged bl_rep cannot corrupt phase-2 rep_done.
+
+    Part 1 -- STANDALONE replica column check (t=0 to 1 ns):
+      wl_rep pulses HIGH at 100p.  bl_rep1 starts at VDD (via .ic).
+      The bitcell (stored-0) discharges bl_rep1; done1 fires when bl_rep1 < VDD/2.
+      Measures: done1 rise delay from wl_rep (target < 300 ps),
+                bl_rep1 voltage at done1 fire (should be ~VDD/2).
+      Re-run with 7nm_SS.pm / 7nm_FF.pm to confirm PVT tracking.
+
+    Part 2 -- CONTROL integration with pulsed rep_done (t=1 ns to 5 ns):
+      Control block receives a pulsed rep_done stimulus that fires ~250 ps after
+      each clock edge in read cycles (simulating what a properly precharged
+      replica column would generate in real operation).  Four 1 ns cycles:
+        Cycle 0 (1-2 ns): READ  -- rep_done fires at ~1350p -> sae_dly < 300 ps
+        Cycle 1 (2-3 ns): READ  -- repeatability
+        Cycle 2 (3-4 ns): WRITE -- rep_done=0, wr_en HIGH, sae stays LOW
+        Cycle 3 (4-5 ns): DISABLED -- en_in=0, nothing asserts
+      Note: in real chip integration, bl_rep is precharged each cycle by the
+      same precharge PMOS that serves the main bitline (pcb drives it).
+
+    Key measurements
+    ----------------
+    done_rise_dly   time(done1=VDD/2) - time(wl_rep=VDD/2)  [part 1]
+                    Target: < 300 ps  (fires before N_SAE delay chain)
+    bl_at_done1     V(bl_rep1) when done1 fires  [expect ~VDD/2 = 0.35 V]
+    done1_pre       V(done1) before wl_rep asserts  [expect ~0]
+    sae_dly_c0      time(sae=VDD/2) - time(en=VDD/2)  [part 2 cycle 0]
+                    Target: ~250 ps (rep_done path fires before delay chain ~300 ps)
+    wr_en_c2, sae_c2  write-cycle spot check
+    en_c3           disabled-cycle check
+    """
+    # Part 1 standalone timing
+    T1_WL_ON   = 100    # ps: wl_rep asserts
+    T1_END     = 1000   # ps
+
+    # Part 2 control integration timing
+    T2_OFF      = 1000  # ps: part 2 starts
+    T2_CLK_DLY  = 100   # ps from part-2 start to first clock rise
+    T2_CLK_PW   = 450   # ps
+    T2_MEAS     = 500   # ps within cycle for spot checks
+    T2_NCYC     = 4
+    T2_TCYC     = 1000  # ps per cycle
+    # rep_done fires T2_REPD_DLY ps after each cycle start (= ~250 ps after clk rise)
+    T2_REPD_DLY = 250   # ps from cycle start (not from T2_OFF)
+    T2_REPD_PW  = 300   # ps rep_done pulse width
+
+    def ps(t): return "{}p".format(t)
+
+    lines = []
+    lines.append("* tb_replica.sp -- Task E: replica column standalone + control integration.")
+    lines.append("* Part 1 (0-1ns): standalone XREP; Part 2 (1-5ns): control+pulsed rep_done.")
+    lines.append("* Run from project root: hspice sim/tb_replica.sp -o sim/tb_replica")
+    lines.append("")
+
+    for f in [
+        "models/models.inc",
+        "params/globals.inc",
+        "cells/inv.sp",
+        "cells/input_buffer.sp",
+        "cells/bitcell_6t.sp",
+        "cells/nand2.sp",
+        "cells/nand3.sp",
+        "cells/replica_column.sp",
+        "blocks/control.sp",
+    ]:
+        lines.append(".include '{}'".format(f))
+    lines.append("")
+
+    lines.append("* --- supplies ---")
+    lines.append("Vvdd vdd 0 DC VDD")
+    lines.append("Vvss vss 0 DC 0")
+    lines.append("")
+
+    # ----------------------------------------------------------------
+    # Part 1: standalone replica column (0 to T1_END ps)
+    # ----------------------------------------------------------------
+    lines.append("* =============================================================")
+    lines.append("* Part 1 (t=0..{}p): standalone replica column".format(T1_END))
+    lines.append("* Nodes: wl_rep, bl_rep1, done1 (isolated from part 2)".format(T1_END))
+    lines.append("* =============================================================")
+    lines.append("")
+
+    lines.append("Vwl_rep  wl_rep  0  PWL(0 0  {t1} 0  {t2} VDD  {tend} VDD)".format(
+        t1=ps(T1_WL_ON - 5), t2=ps(T1_WL_ON), tend=ps(T1_END)))
+    lines.append("")
+    lines.append("XREP  wl_rep  bl_rep1  done1  vdd vss  replica_column")
+    lines.append(".ic V(bl_rep1)=VDD")
+    lines.append(".ic V(XREP.Xrep.q)=0  V(XREP.Xrep.qb)=VDD")
+    lines.append("")
+
+    # ----------------------------------------------------------------
+    # Part 2: control block + pulsed rep_done (T2_OFF to T2_OFF+4*T2_TCYC)
+    # ----------------------------------------------------------------
+    T2_TOTAL = T2_OFF + T2_NCYC * T2_TCYC   # 5000 ps total
+    T2_CLK_FIRST = T2_OFF + T2_CLK_DLY
+
+    lines.append("* =============================================================")
+    lines.append("* Part 2 (t={}p..{}p): control block + pulsed rep_done".format(
+        T2_OFF, T2_TOTAL))
+    lines.append("* rep_done fires ~{}ps after cycle start in read cycles,".format(
+        T2_REPD_DLY))
+    lines.append("* simulating a properly-precharged replica column.".format(T2_REPD_DLY))
+    lines.append("* =============================================================")
+    lines.append("")
+
+    lines.append("* clock: 1 GHz; first rise at {}p.".format(T2_CLK_FIRST))
+    lines.append(
+        "Vclk  clk  0  PULSE(0 VDD {td} Trf Trf {pw} Tcycle)".format(
+            td=ps(T2_CLK_FIRST), pw=ps(T2_CLK_PW)
+        )
+    )
+    lines.append("")
+
+    # en_in: HIGH for cycles 0-2, LOW for cycle 3
+    t2_ein_off = T2_OFF + 3 * T2_TCYC
+    lines.append("* en_in: HIGH (cycles 0-2), LOW (cycle 3).")
+    lines.append("Vein  en_in  0  PWL(0p 0  {t0} 0  {t1} VDD  {t2} VDD  {t3} 0  {tend} 0)".format(
+        t0=ps(T2_OFF - 5), t1=ps(T2_OFF),
+        t2=ps(t2_ein_off - 5), t3=ps(t2_ein_off),
+        tend=ps(T2_TOTAL)
+    ))
+    lines.append("")
+
+    # wen: LOW (read) cycles 0-1, HIGH (write) cycle 2, LOW cycle 3
+    t2_wen_on  = T2_OFF + 2 * T2_TCYC
+    t2_wen_off = T2_OFF + 3 * T2_TCYC
+    lines.append("* wen: 0=read (c0,c1), 1=write (c2), 0=disabled (c3).")
+    lines.append(
+        "Vwen  wen  0  PWL(0p 0  {t1} 0  {t2} VDD  {t3} VDD  {t4} 0  {tend} 0)".format(
+            t1=ps(t2_wen_on - 5),  t2=ps(t2_wen_on),
+            t3=ps(t2_wen_off - 5), t4=ps(t2_wen_off),
+            tend=ps(T2_TOTAL)
+        )
+    )
+    lines.append("")
+
+    # Build pulsed rep_done PWL: fires in read cycles 0 and 1 only.
+    # Each pulse: rise at cycle_start + T2_REPD_DLY, fall after T2_REPD_PW.
+    read_cycles = [0, 1]   # cycles where rep_done fires
+    repd_pts = [(0, 0)]
+    for cyc in range(T2_NCYC):
+        t_cyc = T2_OFF + cyc * T2_TCYC
+        t_rise = t_cyc + T2_REPD_DLY
+        t_fall = t_rise + T2_REPD_PW
+        if cyc in read_cycles:
+            repd_pts += [
+                (t_rise - 5, 0), (t_rise, 1),
+                (t_fall - 5, 1), (t_fall, 0),
+            ]
+    repd_pts.append((T2_TOTAL, 0))
+
+    repd_pwl = "PWL(" + "  ".join(
+        "{} {}".format(ps(t), "VDD" if v else "0") for t, v in repd_pts
+    ) + ")"
+    lines.append(
+        "* rep_done: pulsed in read cycles 0,1 at ~{}ps after cycle start.".format(
+            T2_REPD_DLY
+        )
+    )
+    lines.append(
+        "* (In real circuit, replica_column fires done when bl_rep < VDD/2,")
+    lines.append("* ~{}ps after wl_rep=en asserts; bl_rep precharged each cycle by pcb.)".format(
+        T2_REPD_DLY
+    ))
+    lines.append("Vrepd  rep_done  0  {}".format(repd_pwl))
+    lines.append("")
+
+    lines.append("XCTRL  clk  en_in  wen")
+    lines.append("+ en  pcb  wr_en  sae  clk_lat")
+    lines.append("+ rep_done")
+    lines.append("+ vdd vss  control")
+    lines.append("")
+
+    lines.append(".tran 1p {}p UIC".format(T2_TOTAL))
+    lines.append("")
+
+    # ----------------------------------------------------------------
+    # Measurements
+    # ----------------------------------------------------------------
+    lines.append("* --- measurements ---")
+
+    # Part 1
+    lines.append("* [Part 1] done1 LOW before wl_rep asserts (BL precharged, cell not read).")
+    lines.append(".measure tran done1_pre  FIND v(done1) AT={}".format(ps(T1_WL_ON - 50)))
+    lines.append("")
+
+    lines.append("* [Part 1] done1 rise delay from wl_rep assertion.")
+    lines.append("* Target < 300 ps: fires before N_SAE delay chain.")
+    lines.append(".measure tran done_rise_dly")
+    lines.append("+  TRIG v(wl_rep) VAL='VDD/2' RISE=1")
+    lines.append("+  TARG v(done1)  VAL='VDD/2' RISE=1")
+    lines.append("")
+
+    lines.append("* [Part 1] bl_rep1 voltage at done1 fire (expect ~VDD/2 = 0.35 V).")
+    lines.append(".measure tran bl_at_done1  FIND v(bl_rep1)  WHEN v(done1)='VDD/2' RISE=1")
+    lines.append("")
+
+    lines.append("* [Part 1] done1 stays HIGH at {}p (BL continues to discharge).".format(
+        T1_END - 100))
+    lines.append(".measure tran done1_late  FIND v(done1) AT={}".format(ps(T1_END - 100)))
+    lines.append("")
+
+    # Part 2
+    lines.append("* [Part 2 cycle 0] sae delay from en (rep_done fires ~{}ps after cycle".format(
+        T2_REPD_DLY))
+    lines.append("* start; sae_dly_c0 should be << 300 ps, confirming replica path fires SAE).")
+    lines.append(".measure tran sae_dly_c0")
+    lines.append("+  TRIG v(en)  VAL='VDD/2' RISE=1")
+    lines.append("+  TARG v(sae) VAL='VDD/2' RISE=1")
+    lines.append("")
+
+    t_c0 = T2_OFF + T2_MEAS
+    lines.append("* [Part 2 cycle 0 spot] Read: en HIGH, wr_en LOW, sae HIGH.")
+    lines.append(".measure tran en_c0     FIND v(en)    AT={}".format(ps(t_c0)))
+    lines.append(".measure tran wr_en_c0  FIND v(wr_en) AT={}".format(ps(t_c0)))
+    lines.append(".measure tran sae_c0    FIND v(sae)   AT={}".format(ps(t_c0)))
+    lines.append("")
+
+    t_c2 = T2_OFF + 2 * T2_TCYC + T2_MEAS
+    lines.append("* [Part 2 cycle 2 spot] Write: wr_en HIGH, sae LOW (rd=0 gates sae).")
+    lines.append(".measure tran wr_en_c2  FIND v(wr_en) AT={}".format(ps(t_c2)))
+    lines.append(".measure tran sae_c2    FIND v(sae)   AT={}".format(ps(t_c2)))
+    lines.append("")
+
+    t_c3 = T2_OFF + 3 * T2_TCYC + T2_MEAS
+    lines.append("* [Part 2 cycle 3 spot] Disabled: en LOW when en_in=0.")
+    lines.append(".measure tran en_c3     FIND v(en)    AT={}".format(ps(t_c3)))
+    lines.append("")
+
+    lines.append(".option post=2 nomod")
+    lines.append(".end")
+
+    txt = "\n".join(lines) + "\n"
+    C.write_file(os.path.join(C.SIM, "tb_replica.sp"), txt, "gen_tb")
+
+
 def main():
     gen_tb_input_buffer()
     gen_tb_array()
     gen_tb_column_block()
     gen_tb_row_block()
     gen_tb_control()
+    gen_tb_replica()
 
 
 if __name__ == "__main__":

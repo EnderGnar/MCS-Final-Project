@@ -1,0 +1,174 @@
+ ****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.              
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: sim/tb_replica.sp                                                 
+  Command line options: /RAID2/cad/synopsys/hspice/2020.03-sp2-2/hspice/linux64/hspice sim/tb_replica.sp -o sim/tb_replica
+  Start time: Sat Jun 27 23:59:37 2026
+ lic:  
+ lic: FLEXlm: SDK_12.6 
+ lic: USER:   es26mcs052           HOSTNAME: ee25 
+ lic: HOSTID: "d85ed3efc15f"       PID:      158802 
+ lic: Using FLEXlm license file: 
+ lic: 26585@lshc 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 14-jun-2027/2026.03 
+ lic: 489(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
+ lic:   
+1****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xrep.                           replica_column     1.00 
+        2 xctrl.                          control            1.00 
+        3 xrep.xrep.                      bitcell_6t         1.00 
+        4 xrep.xdet.                      inv                1.00 
+        5 xctrl.xi_clk1.                  inv                1.00 
+        6 xctrl.xi_clk2.                  inv                1.00 
+        7 xctrl.xi_ein1.                  inv                1.00 
+        8 xctrl.xi_ein2.                  inv                1.00 
+        9 xctrl.xi_wen1.                  inv                1.00 
+       10 xctrl.xi_wen2.                  inv                1.00 
+       11 xctrl.xen_nd.                   nand2              1.00 
+       12 xctrl.xi_en.                    inv                1.00 
+       13 xctrl.xwe_nd.                   nand2              1.00 
+       14 xctrl.xi_we.                    inv                1.00 
+       15 xctrl.xrd_nd.                   nand2              1.00 
+       16 xctrl.xi_rd.                    inv                1.00 
+       17 xctrl.xi_sdc_00.                inv                1.00 
+       18 xctrl.xi_sdc_01.                inv                1.00 
+       19 xctrl.xi_sdc_02.                inv                1.00 
+       20 xctrl.xi_sdc_03.                inv                1.00 
+       21 xctrl.xi_sdc_04.                inv                1.00 
+       22 xctrl.xi_sdc_05.                inv                1.00 
+       23 xctrl.xi_sdc_06.                inv                1.00 
+       24 xctrl.xi_sdc_07.                inv                1.00 
+       25 xctrl.xi_sdc_08.                inv                1.00 
+       26 xctrl.xi_sdc_09.                inv                1.00 
+       27 xctrl.xi_sdc_10.                inv                1.00 
+       28 xctrl.xi_sdc_11.                inv                1.00 
+       29 xctrl.xi_sdc_12.                inv                1.00 
+       30 xctrl.xi_sdc_13.                inv                1.00 
+       31 xctrl.xi_sdc_14.                inv                1.00 
+       32 xctrl.xi_sdc_15.                inv                1.00 
+       33 xctrl.xi_sdc_16.                inv                1.00 
+       34 xctrl.xi_sdc_17.                inv                1.00 
+       35 xctrl.xi_sdc_18.                inv                1.00 
+       36 xctrl.xi_sdc_19.                inv                1.00 
+       37 xctrl.xi_rpn.                   inv                1.00 
+       38 xctrl.xi_sdn.                   inv                1.00 
+       39 xctrl.xor_nd.                   nand2              1.00 
+       40 xctrl.xsae_nd.                  nand2              1.00 
+       41 xctrl.xi_sae.                   inv                1.00 
+       42 xctrl.xi_ldc_00.                inv                1.00 
+       43 xctrl.xi_ldc_01.                inv                1.00 
+       44 xctrl.xi_ldc_02.                inv                1.00 
+       45 xctrl.xi_ldc_03.                inv                1.00 
+       46 xctrl.xi_ldc_04.                inv                1.00 
+       47 xctrl.xi_ldc_05.                inv                1.00 
+       48 xctrl.xi_ldc_06.                inv                1.00 
+       49 xctrl.xi_ldc_07.                inv                1.00 
+       50 xctrl.xi_pdc_00.                inv                1.00 
+       51 xctrl.xi_pdc_01.                inv                1.00 
+       52 xctrl.xi_pdc_02.                inv                1.00 
+       53 xctrl.xi_pdc_03.                inv                1.00 
+       54 xctrl.xi_pdc_04.                inv                1.00 
+       55 xctrl.xi_pdc_05.                inv                1.00 
+       56 xctrl.xi_pdc_06.                inv                1.00 
+       57 xctrl.xi_pdc_07.                inv                1.00 
+       58 xctrl.xi_pdc_08.                inv                1.00 
+       59 xctrl.xi_pdc_09.                inv                1.00 
+       60 xctrl.xi_pdc_10.                inv                1.00 
+       61 xctrl.xi_pdc_11.                inv                1.00 
+       62 xctrl.xi_cle.                   inv                1.00 
+       63 xctrl.xclat_n3.                 nand3              1.00 
+       64 xctrl.xi_clat.                  inv                1.00 
+  **info** (sim/tb_replica.sp:42) DC voltage reset to initial transient source value in source 0:vclk. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 15
+ file=sim/tb_replica.pa0
+
+ ******
+ * ------------------------------------------------------------------
+
+ ****** transient analysis tnom=  25.000 temp=  25.000 ******
+ done1_pre= 130.9181n
+ done_rise_dly= 274.7556p  targ= 372.2556p   trig=  97.5000p
+ bl_at_done1= 344.6555m
+ done1_late= 699.0171m
+ sae_dly_c0=  82.2230p  targ=   1.2259n   trig=   1.1437n
+ en_c0= 700.0117m
+ wr_en_c0=  43.2296n
+ sae_c0= 699.9995m
+ wr_en_c2= 700.0003m
+ sae_c2= 153.4719n
+ en_c3=   5.1132u
+
+          ***** job concluded
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: AMD EPYC 7713 64-Core Processor
+ cpu MHz	: 2000.000
+  
+ OS:
+ Linux version 3.10.0-1160.88.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) ) #1 SMP Tue Mar 7 15:41:52 UTC 2023
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :   256
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =      80 # elements   =     158
+  # resistors   =       8 # capacitors =       1 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       7
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =     142 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1           0
+  transient          0.46        5001        2690         958 rev=        16
+  readin             0.03
+  errchk             0.01
+  setup              0.01
+  output             0.00
+
+
+           peak memory used        403.55 megabytes
+           total cpu time            0.54 seconds
+           total elapsed time        0.65 seconds
+           job started at     23:59:37 06/27/2026
+           job ended   at     23:59:38 06/27/2026
+           job total runtime         0.65 seconds
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        0.09(s)

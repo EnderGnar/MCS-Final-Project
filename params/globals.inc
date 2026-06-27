@@ -72,3 +72,11 @@
 * 2-input NAND (nand2): 2-stack NMOS is milder than nand3; use 2 fins for speed.
 .param NFIN_ND2_P     = 1         $ nand2 PMOS fins (parallel, 1 fin OK)
 .param NFIN_ND2_N     = 2         $ nand2 NMOS fins (2-deep stack, boosted)
+
+* ---- Task E: replica column (tracking / self-timed SAE) ------------------
+* Replica BL cap: intentionally smaller than C_BL so the replica discharge
+* completes in ~200-300 ps at TT, firing rep_done BEFORE the N_SAE=10-pair
+* fixed delay chain (~300 ps) in control.sp.  Since the bitcell device is
+* identical to the real array, the discharge rate scales with PVT, giving
+* self-timed SAE that tracks process / voltage / temperature.
+.param C_BL_REP       = 15f       $ replica bitline cap (< C_BL; scales ~3x faster)
