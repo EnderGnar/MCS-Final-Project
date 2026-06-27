@@ -7,16 +7,16 @@
   this software is strictly prohibited.
   Input File: sim/tb_row_block.sp                                               
   Command line options: /RAID2/cad/synopsys/hspice/2020.03-sp2-2/hspice/linux64/hspice sim/tb_row_block.sp -o sim/tb_row_block
-  Start time: Sat Jun 27 23:27:19 2026
+  Start time: Sun Jun 28 00:12:50 2026
  lic:  
  lic: FLEXlm: SDK_12.6 
  lic: USER:   es26mcs052           HOSTNAME: ee25 
- lic: HOSTID: "d85ed3efc15f"       PID:      133532 
+ lic: HOSTID: "d85ed3efc15f"       PID:      169790 
  lic: Using FLEXlm license file: 
  lic: 26585@lshc 
  lic: Checkout 1 hspice 
  lic: License/Maintenance for hspice will expire on 14-jun-2027/2026.03 
- lic: 490(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
+ lic: 487(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
  lic:   
 1****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
  ******  
@@ -548,7 +548,7 @@
  ******  Machine Information  ******
  CPU:
  model name	: AMD EPYC 7713 64-Core Processor
- cpu MHz	: 1500.000
+ cpu MHz	: 2000.000
   
  OS:
  Linux version 3.10.0-1160.88.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) ) #1 SMP Tue Mar 7 15:41:52 UTC 2023
@@ -576,21 +576,21 @@
   ******  Runtime Statistics (seconds)  ******
 
   analysis           time    # points   tot. iter  conv.iter
-  op point           0.10           1          19
-  transient          1.25        4001         938         340 rev=        13
-  readin             0.03
-  errchk             0.03
+  op point           0.09           1          19
+  transient          1.16        4001         938         340 rev=        13
+  readin             0.02
+  errchk             0.02
   setup              0.02
   output             0.00
 
 
            peak memory used        410.85 megabytes
-           total cpu time            1.45 seconds
-           total elapsed time        1.61 seconds
-           job started at     23:27:19 06/27/2026
-           job ended   at     23:27:21 06/27/2026
-           job total runtime         1.61 seconds
+           total cpu time            1.33 seconds
+           total elapsed time        1.50 seconds
+           job started at     00:12:50 06/28/2026
+           job ended   at     00:12:52 06/28/2026
+           job total runtime         1.50 seconds
 
 
  lic: Release hspice token(s) 
- lic: total license checkout elapse time:        0.15(s)
+ lic: total license checkout elapse time:        0.10(s)

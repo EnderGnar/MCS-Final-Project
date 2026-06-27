@@ -7,16 +7,16 @@
   this software is strictly prohibited.
   Input File: sim/tb_array.sp                                                   
   Command line options: /RAID2/cad/synopsys/hspice/2020.03-sp2-2/hspice/linux64/hspice sim/tb_array.sp -o sim/tb_array
-  Start time: Sat Jun 27 22:38:05 2026
+  Start time: Sun Jun 28 00:12:50 2026
  lic:  
  lic: FLEXlm: SDK_12.6 
  lic: USER:   es26mcs052           HOSTNAME: ee25 
- lic: HOSTID: "d85ed3efc15f"       PID:      84883 
+ lic: HOSTID: "d85ed3efc15f"       PID:      169793 
  lic: Using FLEXlm license file: 
  lic: 26585@lshc 
  lic: Checkout 1 hspice 
  lic: License/Maintenance for hspice will expire on 14-jun-2027/2026.03 
- lic: 483(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
+ lic: 487(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
  lic:   
 1****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
  ******  
@@ -2158,19 +2158,19 @@
 
   analysis           time    # points   tot. iter  conv.iter
   op point           0.00           1           0
-  transient          5.86        1001         234          80 rev=         8
-  readin             0.05
-  errchk             0.21
+  transient          6.00        1001         234          80 rev=         8
+  readin             0.04
+  errchk             0.22
   setup              0.10
   output             0.00
 
 
-           peak memory used        534.21 megabytes
-           total cpu time            6.37 seconds
-           total elapsed time        6.47 seconds
-           job started at     22:38:05 06/27/2026
-           job ended   at     22:38:11 06/27/2026
-           job total runtime         6.47 seconds
+           peak memory used        534.70 megabytes
+           total cpu time            6.53 seconds
+           total elapsed time        6.70 seconds
+           job started at     00:12:50 06/28/2026
+           job ended   at     00:12:57 06/28/2026
+           job total runtime         6.70 seconds
 
 
  lic: Release hspice token(s) 
