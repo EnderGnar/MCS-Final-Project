@@ -35,3 +35,23 @@
 * ---- estimated parasitics for post-sim-style loading -----------------
 .param C_WL           = 30f       $ per-wordline cap (refine via extraction)
 .param C_BL           = 50f       $ per-bitline cap  (refine via extraction)
+
+* ---- Task B: column-peripheral sizing (fin counts) -------------------
+* Precharge (B.1): PMOS pulls bl/blb to VDD; equalizer same size.
+.param NFIN_PC        = 2         $ precharge PMOS (Mp1, Mp2, Meq)
+
+* Column mux 2:1 (B.2): transmission-gate pass devices; min size is fine.
+.param NFIN_CM        = 1         $ colmux TG NMOS and PMOS
+
+* Write driver (B.3): stacked NMOS AND-pulldown; each device in the stack.
+* Effective pull-down strength ~NFIN_WD/2 fins; use 4 so net ~2 fins.
+.param NFIN_WD        = 4         $ write-driver stacked NMOS fin count
+
+* Sense amplifier (B.4): uses sram-flavor devices for best matching.
+.param NFIN_SA_N      = 2         $ SA diff-pair NMOS fins
+.param NFIN_SA_P      = 2         $ SA cross-coupled PMOS latch fins
+.param NFIN_SA_EN     = 4         $ SA enable (tail) NMOS fins
+.param NFIN_SA_PC     = 1         $ SA internal precharge PMOS fins
+
+* Output latch (B.5): transmission-gate D-latch; min TG size.
+.param NFIN_OL        = 1         $ output-latch TG NMOS and PMOS

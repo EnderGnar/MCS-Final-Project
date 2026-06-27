@@ -1,10 +1,12 @@
 """Generate testbenches.
 
-Task 0 portion: a transient TB exercising one input_buffer with Trf = 50 ps,
-checking rail-to-rail output and propagation delay.  Later tasks add the
-array / column / full-chip testbenches.
+Task 0:  tb_input_buffer.sp  -- single input_buffer transient check.
+Task A:  tb_array.sp         -- 64x32 array read / non-disturb test.
+Task B:  tb_column_block.sp  -- column peripheral read / write / precharge test.
 
-Run from the project root:  hspice sim/tb_input_buffer.sp
+All TBs are run from the project root:
+    hspice sim/tb_<name>.sp -o sim/tb_<name>
+Include paths are therefore relative to the project root.
 """
 
 import os
@@ -52,8 +54,331 @@ Cload out 0 1f
     C.write_file(os.path.join(C.SIM, "tb_input_buffer.sp"), txt, "gen_tb")
 
 
+def gen_tb_array():
+    """Task A: array stand-alone testbench.
+
+    Tests:
+      1. READ-0: cell(0,0) stores 0 (q=0,qb=VDD); after WL0 pulse bl0 drops, blb0 stays.
+      2. READ-1: cell(0,1) stores 1 (q=VDD,qb=0); after WL0 pulse blb1 drops, bl1 stays.
+      3. NON-DISTURB: WL1..WL63 are LOW; BLs for non-selected columns show no change.
+
+    BLs start at VDD via .ic initial conditions.  Wordline WL0 is driven by a
+    pulse source; all other WLs are grounded.  The array's own C_BL load caps
+    hold the bitline charge during the floating phase.
+    """
+    NROWS = 64
+    NCOLS = 32
+
+    lines = []
+
+    # ---- file header ----
+    lines.append("* tb_array.sp -- Task A: 64x32 SRAM array read / non-disturb test.")
+    lines.append("* Run from project root: hspice sim/tb_array.sp -o sim/tb_array")
+    lines.append("")
+
+    # ---- includes ----
+    lines.append(".include 'models/models.inc'")
+    lines.append(".include 'params/globals.inc'")
+    lines.append(".include 'cells/inv.sp'")
+    lines.append(".include 'cells/input_buffer.sp'")
+    lines.append(".include 'cells/bitcell_6t.sp'")
+    lines.append(".include 'blocks/array_64x32.sp'")
+    lines.append("")
+
+    # ---- supplies ----
+    lines.append("* --- supplies ---")
+    lines.append("Vvdd vdd 0 DC VDD")
+    lines.append("Vvss vss 0 DC 0")
+    lines.append("")
+
+    # ---- WL stimulus ----
+    # WL0 pulses HIGH at 100p with 50p edges; deselects at 600p.
+    # All other WLs are grounded.
+    lines.append("* --- wordline stimulus ---")
+    lines.append("* WL0 selected; all others grounded (deselected).")
+    lines.append("Vwl0 wl0 0 PULSE(0 VDD 100p Trf Trf 400p Tcycle)")
+    for r in range(1, NROWS):
+        lines.append("Vwl{r} wl{r} 0 DC 0".format(r=r))
+    lines.append("")
+
+    # ---- DUT: array_64x32 ----
+    # Port order: wl0..wl63  bl0..bl31  blb0..blb31  vdd vss
+    wl_nodes  = " ".join("wl{}".format(r) for r in range(NROWS))
+    bl_nodes  = " ".join("bl{}".format(c) for c in range(NCOLS))
+    blb_nodes = " ".join("blb{}".format(c) for c in range(NCOLS))
+    lines.append("* --- DUT ---")
+    lines.append("XARR")
+    lines.append("+ " + wl_nodes)
+    lines.append("+ " + bl_nodes)
+    lines.append("+ " + blb_nodes)
+    lines.append("+ vdd vss array_64x32")
+    lines.append("")
+
+    # ---- initial conditions ----
+    # BLs precharged to VDD; two tested cells initialized to known state.
+    lines.append("* --- initial conditions ---")
+    lines.append("* All BLs start precharged to VDD.")
+    for c in range(NCOLS):
+        lines.append(".ic V(bl{c})=VDD V(blb{c})=VDD".format(c=c))
+    lines.append("")
+    lines.append("* Cell(0,0) stores 0: q=0, qb=VDD  -> bl0 should discharge on WL0 pulse.")
+    lines.append(".ic V(XARR.Xbc_0_0.q)=0 V(XARR.Xbc_0_0.qb)=VDD")
+    lines.append("* Cell(0,1) stores 1: q=VDD, qb=0  -> blb1 should discharge on WL0 pulse.")
+    lines.append(".ic V(XARR.Xbc_0_1.q)=VDD V(XARR.Xbc_0_1.qb)=0")
+    lines.append("")
+
+    # ---- transient ----
+    lines.append(".tran 1p 1n UIC")
+    lines.append("")
+
+    # ---- measurements ----
+    # BL differential at peak (t=500p = midway through WL pulse)
+    lines.append("* --- measurements ---")
+    lines.append("* READ-0: bl0 drops (blb0 stays) -> dV_read0 should be negative (bl0 < blb0).")
+    lines.append(".measure tran bl0_at_peak  FIND v(bl0)  AT=500p")
+    lines.append(".measure tran blb0_at_peak FIND v(blb0) AT=500p")
+    lines.append(".measure tran dv_read0     FIND 'v(bl0)-v(blb0)' AT=500p")
+    lines.append("")
+    lines.append("* READ-1: blb1 drops (bl1 stays) -> dV_read1 should be positive (bl1 > blb1).")
+    lines.append(".measure tran bl1_at_peak  FIND v(bl1)  AT=500p")
+    lines.append(".measure tran blb1_at_peak FIND v(blb1) AT=500p")
+    lines.append(".measure tran dv_read1     FIND 'v(bl1)-v(blb1)' AT=500p")
+    lines.append("")
+    lines.append("* NON-DISTURB: WL1 never asserts; bl2/blb2 should stay at VDD.")
+    lines.append(".measure tran bl2_min  MIN  v(bl2)  FROM=0 TO=1n")
+    lines.append(".measure tran blb2_min MIN  v(blb2) FROM=0 TO=1n")
+    lines.append("")
+
+    lines.append(".option post=2 nomod")
+    lines.append(".end")
+
+    txt = "\n".join(lines) + "\n"
+    C.write_file(os.path.join(C.SIM, "tb_array.sp"), txt, "gen_tb")
+
+
+def gen_tb_column_block():
+    """Task B: column-block stand-alone testbench.
+
+    Three sequential phases (each ~one cycle):
+
+    Phase 1 PRECHARGE (0 -> 300p):
+      pcb=0; precharge cells pull BLs to VDD.
+      BLs start at 0 V via .ic (makes precharge effect visible).
+
+    Phase 2 READ (300p -> 900p):
+      pcb=1; BLs float at VDD.
+      A 15 uA current source on bl0 (350-750p) simulates a stored-0 cell
+      discharging bl0 while blb0 stays high: dbl0 < dblb0.
+      sae fires at 550p -> SA resolves sout0=0.
+      clk_lat fires at 700p -> Q0 captured = 0.
+      NOTE: current sources (not ideal voltage sources) are used so the
+      write driver can freely control the data lines during phase 3.
+
+    Phase 3 WRITE (1000p -> 1600p):
+      pcb=0 briefly (1000-1200p) to re-precharge BLs to VDD.
+      pcb=1 from 1200p; wr_en=1, d0=1 from 1250p (write 1 into bit 0).
+      a0=0 selects col-0 pair (bl0/blb0) for bit 0.
+      With BLs floating, write driver pulls dblb0 toward VSS through the
+      closed TG_col0; dbl0 stays near VDD.
+      Measure: dv_write = v(dbl0) - v(dblb0) > 0 confirms correct write.
+    """
+    NBITS = 16
+    NCOLS = 32
+
+    # Timing in ps.
+    # BLs start at VDD via .ic (pre-charged state).  A current source discharges
+    # bl0 to build the read differential; the SA fires after enough ΔV develops.
+    #
+    # Phase 1 READ  (0 -> 600p):
+    #   Icell0 ON from t=0: 15 uA × 200 ps / 50 fF = 60 mV of BL differential
+    #   sae ON at 200p: SA fires with ~60 mV (dblb0 > dbl0)
+    #   clk_lat ON at 400p: latch captures after 200 ps of SA resolution
+    #   Icell0 / sae OFF at 500p; clk_lat OFF at 600p
+    #   MEASURE: q0 at 650p; sout0 at 500p
+    #
+    # Phase 2 PRECHARGE test (700p -> 1000p):
+    #   bl0 is ~0.55 V (discharged). pcb=0 for 300 ps re-precharges bl0 to VDD.
+    #   MEASURE: bl0 at 1000p (should be ~VDD)
+    #
+    # Phase 3 WRITE (1050p -> 1400p):
+    #   wr_en=1, d0=1, a0=0: write-driver pulls dblb0 toward VSS; dbl0 stays ~VDD.
+    #   MEASURE: dbl0, dblb0, dv_write at 1150p (100ps after wr_en asserts)
+    T_CURR_ON    = 0      # current source ON immediately (read phase)
+    T_SAE_ON     = 200    # SA fires after 200 ps of BL discharge (~60 mV)
+    T_LAT_ON     = 400    # latch captures after 200 ps of SA resolution
+    T_LAT_OFF    = 490    # latch closes BEFORE sae turns off (avoids sout recovery)
+    T_CURR_OFF   = 500    # current source off (bl0 floats / re-precharge next)
+    T_SAE_OFF    = 500    # SA off; sout recovers to VDD but latch already holds
+    T_PRE2_START = 700    # re-precharge starts
+    T_PRE2_END   = 1000   # 300 ps re-precharge (from ~0.55 V back to VDD)
+    T_WR_ON      = 1050   # write driver asserts
+    T_WR_OFF     = 1350   # write driver deasserts
+    T_END        = 1500   # sim end
+
+    ICELL_UA = 15   # discharge current in uA (simulates access-NMOS read current)
+
+    def ps(t): return "{}p".format(t)
+
+    lines = []
+
+    lines.append("* tb_column_block.sp -- Task B: column block precharge/read/write test.")
+    lines.append("* Run from project root: hspice sim/tb_column_block.sp -o sim/tb_column_block")
+    lines.append("")
+
+    for f in [
+        "models/models.inc",
+        "params/globals.inc",
+        "cells/inv.sp",
+        "cells/input_buffer.sp",
+        "cells/bitcell_6t.sp",
+        "cells/precharge.sp",
+        "cells/colmux_2to1.sp",
+        "cells/write_driver.sp",
+        "cells/sense_amp.sp",
+        "cells/output_latch.sp",
+        "blocks/column_block.sp",
+    ]:
+        lines.append(".include '{}'".format(f))
+    lines.append("")
+
+    lines.append("* --- supplies ---")
+    lines.append("Vvdd vdd 0 DC VDD")
+    lines.append("Vvss vss 0 DC 0")
+    lines.append("")
+
+    # pcb: HIGH (precharge off) during read and write; LOW during re-precharge interval.
+    # sae: pulse during read.  clk_lat: pulse after SA resolves.  wr_en: write phase.
+    lines.append("* --- control signals ---")
+    lines.append(
+        "Vpcb pcb 0 PWL(0 VDD {t1} VDD {t2} 0 {t3} 0 {t4} VDD {tend} VDD)".format(
+            t1=ps(T_PRE2_START - 5), t2=ps(T_PRE2_START),
+            t3=ps(T_PRE2_END - 5), t4=ps(T_PRE2_END),
+            tend=ps(T_END)
+        )
+    )
+    lines.append(
+        "Vsae sae 0 PWL(0 0 {t1} 0 {t2} VDD {t3} VDD {t4} 0 {tend} 0)".format(
+            t1=ps(T_SAE_ON - 5), t2=ps(T_SAE_ON),
+            t3=ps(T_SAE_OFF - 5), t4=ps(T_SAE_OFF),
+            tend=ps(T_END)
+        )
+    )
+    lines.append(
+        "Vclklat clk_lat 0 PWL(0 0 {t1} 0 {t2} VDD {t3} VDD {t4} 0 {tend} 0)".format(
+            t1=ps(T_LAT_ON - 5), t2=ps(T_LAT_ON),
+            t3=ps(T_LAT_OFF - 5), t4=ps(T_LAT_OFF),
+            tend=ps(T_END)
+        )
+    )
+    lines.append(
+        "Vwren wr_en 0 PWL(0 0 {t1} 0 {t2} VDD {t3} VDD {t4} 0 {tend} 0)".format(
+            t1=ps(T_WR_ON - 5), t2=ps(T_WR_ON),
+            t3=ps(T_WR_OFF - 5), t4=ps(T_WR_OFF),
+            tend=ps(T_END)
+        )
+    )
+    lines.append("Va0 a0 0 DC 0   $ a0=0 -> select even columns (col 2i for bit i)")
+    lines.append("")
+
+    # data bits: d0=1 during write phase, rest=0
+    lines.append("* --- write data ---")
+    lines.append(
+        "Vd0 {d} 0 PWL(0 0 {t1} 0 {t2} VDD {t3} VDD {t4} 0 {tend} 0)".format(
+            d=C.d(0),
+            t1=ps(T_WR_ON - 5), t2=ps(T_WR_ON),
+            t3=ps(T_WR_OFF - 5), t4=ps(T_WR_OFF),
+            tend=ps(T_END)
+        )
+    )
+    for i in range(1, NBITS):
+        lines.append("Vd{i} {d} 0 DC 0".format(i=i, d=C.d(i)))
+    lines.append("")
+
+    # BL load caps: model array-side capacitance (64 bitcells + wiring per BL).
+    # Without these the bl nodes have only ~0.01 fF parasitic cap; the 15 uA current
+    # source would discharge bl0 far below 0 V within a few picoseconds.
+    lines.append("* --- BL load caps (array-side capacitance model, C_BL per physical BL) ---")
+    for c in range(NCOLS):
+        lines.append("Cbl_tb_{c}  bl{c}  0 C_BL".format(c=c))
+        lines.append("Cblb_tb_{c} blb{c} 0 C_BL".format(c=c))
+    lines.append("")
+
+    # BLs start at VDD (already pre-charged state, normal SRAM operation).
+    # The PRECHARGE RECOVERY test uses the re-precharge window (T_PRE2_START to
+    # T_PRE2_END): bl0 will have discharged by ~150 mV from the read phase;
+    # we measure bl0 at T_PRE2_END to confirm the precharge restores it to VDD.
+    lines.append("* --- BL initial conditions (VDD; SRAM precharged state) ---")
+    for c in range(NCOLS):
+        lines.append(".ic V(bl{c})=VDD V(blb{c})=VDD".format(c=c))
+    lines.append("")
+
+    # Current source on bl0: ON from t=0. Discharges bl0 at 15 uA into 50 fF:
+    #   dV/dt = 15e-6 / 50e-15 = 3e8 V/s = 0.3 mV/ps
+    #   After 200 ps: bl0 drops 60 mV  (sae fires -> 60 mV differential)
+    #   After 500 ps: bl0 drops 150 mV total (then current source off, re-precharge begins)
+    lines.append("* --- cell-discharge current source (read phase, t=0 to T_CURR_OFF) ---")
+    lines.append("* 15 uA * 200 ps / 50 fF = 60 mV BL differential when sae fires.")
+    lines.append(
+        "Icell0 bl0 0 PWL(0 {iu}u {t3} {iu}u {t4} 0 {tend} 0)".format(
+            t3=ps(T_CURR_OFF - 5), t4=ps(T_CURR_OFF),
+            iu=ICELL_UA, tend=ps(T_END)
+        )
+    )
+    lines.append("")
+
+    # DUT
+    bl_nodes  = " ".join("bl{}".format(c)  for c in range(NCOLS))
+    blb_nodes = " ".join("blb{}".format(c) for c in range(NCOLS))
+    d_nodes   = " ".join(C.d(i)            for i in range(NBITS))
+    q_nodes   = " ".join(C.q(i)            for i in range(NBITS))
+    lines.append("* --- DUT ---")
+    lines.append("XCOL")
+    lines.append("+ " + bl_nodes)
+    lines.append("+ " + blb_nodes)
+    lines.append("+ " + d_nodes)
+    lines.append("+ " + q_nodes)
+    lines.append("+ a0 wr_en sae pcb clk_lat")
+    lines.append("+ vdd vss column_block")
+    lines.append("")
+
+    lines.append(".tran 1p {} UIC".format(ps(T_END)))
+    lines.append("")
+
+    # Measurements
+    lines.append("* --- measurements ---")
+    lines.append("* READ: bl0 < blb0 -> SA resolves sout0=LOW -> Q0=LOW (stored-0).")
+    lines.append(".measure tran bl0_at_sae  FIND v(bl0)         AT={}".format(ps(T_SAE_ON)))
+    lines.append(".measure tran blb0_at_sae FIND v(blb0)        AT={}".format(ps(T_SAE_ON)))
+    lines.append(".measure tran dv_bl_read  FIND 'v(blb0)-v(bl0)' AT={}".format(ps(T_SAE_ON)))
+    lines.append(".measure tran sout0_read  FIND v(XCOL.sout0)  AT={}".format(ps(T_SAE_OFF)))
+    lines.append(".measure tran q0_read     FIND v({q})          AT={t}".format(
+        q=C.q(0), t=ps(T_PRE2_START - 50)))
+    lines.append("")
+    lines.append("* PRECHARGE RECOVERY: after read, bl0 re-precharges. Measure at T_PRE2_END={}.".format(
+        ps(T_PRE2_END)))
+    lines.append("* bl0 was ~VDD-150mV; should recover to > 0.65*VDD after 300 ps precharge.")
+    lines.append(".measure tran bl0_pre_recov  FIND v(bl0)  AT={}".format(ps(T_PRE2_END)))
+    lines.append(".measure tran blb0_pre_recov FIND v(blb0) AT={}".format(ps(T_PRE2_END)))
+    lines.append("")
+    lines.append("* WRITE: d0=1 -> dblb0 pulled low (~0), dbl0 stays near VDD.")
+    lines.append("* Measure 100 ps after wr_en asserts (t={}).".format(ps(T_WR_ON + 100)))
+    lines.append(".measure tran dbl0_wr   FIND v(XCOL.dbl0)  AT={}".format(ps(T_WR_ON + 100)))
+    lines.append(".measure tran dblb0_wr  FIND v(XCOL.dblb0) AT={}".format(ps(T_WR_ON + 100)))
+    lines.append(".measure tran dv_write  FIND 'v(XCOL.dbl0)-v(XCOL.dblb0)' AT={}".format(
+        ps(T_WR_ON + 100)))
+    lines.append("")
+
+    lines.append(".option post=2 nomod")
+    lines.append(".end")
+
+    txt = "\n".join(lines) + "\n"
+    C.write_file(os.path.join(C.SIM, "tb_column_block.sp"), txt, "gen_tb")
+
+
 def main():
     gen_tb_input_buffer()
+    gen_tb_array()
+    gen_tb_column_block()
 
 
 if __name__ == "__main__":

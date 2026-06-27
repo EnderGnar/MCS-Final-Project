@@ -14,14 +14,20 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import gen_env
 import gen_cells
+import gen_array
+import gen_column_block
 import gen_tb
 
 
 def main():
     print("Generating environment (models.inc, globals.inc) ...")
     gen_env.main()
-    print("Generating cells ...")
+    print("Generating cells (inv, input_buffer, bitcell_6t, column peripherals) ...")
     gen_cells.main()
+    print("Generating blocks/array_64x32.sp ...")
+    gen_array.main()
+    print("Generating blocks/column_block.sp ...")
+    gen_column_block.main()
     print("Generating testbenches ...")
     gen_tb.main()
     print("Done.")

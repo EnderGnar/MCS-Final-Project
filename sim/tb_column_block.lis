@@ -1,0 +1,271 @@
+ ****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.              
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: sim/tb_column_block.sp                                            
+  Command line options: /RAID2/cad/synopsys/hspice/2020.03-sp2-2/hspice/linux64/hspice sim/tb_column_block.sp -o sim/tb_column_block
+  Start time: Sat Jun 27 22:57:44 2026
+ lic:  
+ lic: FLEXlm: SDK_12.6 
+ lic: USER:   es26mcs052           HOSTNAME: ee25 
+ lic: HOSTID: "d85ed3efc15f"       PID:      103443 
+ lic: Using FLEXlm license file: 
+ lic: 26585@lshc 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 14-jun-2027/2026.03 
+ lic: 486(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
+ lic:   
+1****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xcol.                           column_block       1.00 
+        2 xcol.xi_a0b.                    inv                1.00 
+        3 xcol.xpc_0.                     precharge          1.00 
+        4 xcol.xpc_1.                     precharge          1.00 
+        5 xcol.xpc_2.                     precharge          1.00 
+        6 xcol.xpc_3.                     precharge          1.00 
+        7 xcol.xpc_4.                     precharge          1.00 
+        8 xcol.xpc_5.                     precharge          1.00 
+        9 xcol.xpc_6.                     precharge          1.00 
+       10 xcol.xpc_7.                     precharge          1.00 
+       11 xcol.xpc_8.                     precharge          1.00 
+       12 xcol.xpc_9.                     precharge          1.00 
+       13 xcol.xpc_10.                    precharge          1.00 
+       14 xcol.xpc_11.                    precharge          1.00 
+       15 xcol.xpc_12.                    precharge          1.00 
+       16 xcol.xpc_13.                    precharge          1.00 
+       17 xcol.xpc_14.                    precharge          1.00 
+       18 xcol.xpc_15.                    precharge          1.00 
+       19 xcol.xpc_16.                    precharge          1.00 
+       20 xcol.xpc_17.                    precharge          1.00 
+       21 xcol.xpc_18.                    precharge          1.00 
+       22 xcol.xpc_19.                    precharge          1.00 
+       23 xcol.xpc_20.                    precharge          1.00 
+       24 xcol.xpc_21.                    precharge          1.00 
+       25 xcol.xpc_22.                    precharge          1.00 
+       26 xcol.xpc_23.                    precharge          1.00 
+       27 xcol.xpc_24.                    precharge          1.00 
+       28 xcol.xpc_25.                    precharge          1.00 
+       29 xcol.xpc_26.                    precharge          1.00 
+       30 xcol.xpc_27.                    precharge          1.00 
+       31 xcol.xpc_28.                    precharge          1.00 
+       32 xcol.xpc_29.                    precharge          1.00 
+       33 xcol.xpc_30.                    precharge          1.00 
+       34 xcol.xpc_31.                    precharge          1.00 
+       35 xcol.xcm_0.                     colmux_2to1        1.00 
+       36 xcol.xcm_1.                     colmux_2to1        1.00 
+       37 xcol.xcm_2.                     colmux_2to1        1.00 
+       38 xcol.xcm_3.                     colmux_2to1        1.00 
+       39 xcol.xcm_4.                     colmux_2to1        1.00 
+       40 xcol.xcm_5.                     colmux_2to1        1.00 
+       41 xcol.xcm_6.                     colmux_2to1        1.00 
+       42 xcol.xcm_7.                     colmux_2to1        1.00 
+       43 xcol.xcm_8.                     colmux_2to1        1.00 
+       44 xcol.xcm_9.                     colmux_2to1        1.00 
+       45 xcol.xcm_10.                    colmux_2to1        1.00 
+       46 xcol.xcm_11.                    colmux_2to1        1.00 
+       47 xcol.xcm_12.                    colmux_2to1        1.00 
+       48 xcol.xcm_13.                    colmux_2to1        1.00 
+       49 xcol.xcm_14.                    colmux_2to1        1.00 
+       50 xcol.xcm_15.                    colmux_2to1        1.00 
+       51 xcol.xwd_0.                     write_driver       1.00 
+       52 xcol.xwd_1.                     write_driver       1.00 
+       53 xcol.xwd_2.                     write_driver       1.00 
+       54 xcol.xwd_3.                     write_driver       1.00 
+       55 xcol.xwd_4.                     write_driver       1.00 
+       56 xcol.xwd_5.                     write_driver       1.00 
+       57 xcol.xwd_6.                     write_driver       1.00 
+       58 xcol.xwd_7.                     write_driver       1.00 
+       59 xcol.xwd_8.                     write_driver       1.00 
+       60 xcol.xwd_9.                     write_driver       1.00 
+       61 xcol.xwd_10.                    write_driver       1.00 
+       62 xcol.xwd_11.                    write_driver       1.00 
+       63 xcol.xwd_12.                    write_driver       1.00 
+       64 xcol.xwd_13.                    write_driver       1.00 
+       65 xcol.xwd_14.                    write_driver       1.00 
+       66 xcol.xwd_15.                    write_driver       1.00 
+       67 xcol.xsa_0.                     sense_amp          1.00 
+       68 xcol.xsa_1.                     sense_amp          1.00 
+       69 xcol.xsa_2.                     sense_amp          1.00 
+       70 xcol.xsa_3.                     sense_amp          1.00 
+       71 xcol.xsa_4.                     sense_amp          1.00 
+       72 xcol.xsa_5.                     sense_amp          1.00 
+       73 xcol.xsa_6.                     sense_amp          1.00 
+       74 xcol.xsa_7.                     sense_amp          1.00 
+       75 xcol.xsa_8.                     sense_amp          1.00 
+       76 xcol.xsa_9.                     sense_amp          1.00 
+       77 xcol.xsa_10.                    sense_amp          1.00 
+       78 xcol.xsa_11.                    sense_amp          1.00 
+       79 xcol.xsa_12.                    sense_amp          1.00 
+       80 xcol.xsa_13.                    sense_amp          1.00 
+       81 xcol.xsa_14.                    sense_amp          1.00 
+       82 xcol.xsa_15.                    sense_amp          1.00 
+       83 xcol.xol_0.                     output_latch       1.00 
+       84 xcol.xol_1.                     output_latch       1.00 
+       85 xcol.xol_2.                     output_latch       1.00 
+       86 xcol.xol_3.                     output_latch       1.00 
+       87 xcol.xol_4.                     output_latch       1.00 
+       88 xcol.xol_5.                     output_latch       1.00 
+       89 xcol.xol_6.                     output_latch       1.00 
+       90 xcol.xol_7.                     output_latch       1.00 
+       91 xcol.xol_8.                     output_latch       1.00 
+       92 xcol.xol_9.                     output_latch       1.00 
+       93 xcol.xol_10.                    output_latch       1.00 
+       94 xcol.xol_11.                    output_latch       1.00 
+       95 xcol.xol_12.                    output_latch       1.00 
+       96 xcol.xol_13.                    output_latch       1.00 
+       97 xcol.xol_14.                    output_latch       1.00 
+       98 xcol.xol_15.                    output_latch       1.00 
+       99 xcol.xwd_0.xi_dinb.             inv                1.00 
+      100 xcol.xwd_1.xi_dinb.             inv                1.00 
+      101 xcol.xwd_2.xi_dinb.             inv                1.00 
+      102 xcol.xwd_3.xi_dinb.             inv                1.00 
+      103 xcol.xwd_4.xi_dinb.             inv                1.00 
+      104 xcol.xwd_5.xi_dinb.             inv                1.00 
+      105 xcol.xwd_6.xi_dinb.             inv                1.00 
+      106 xcol.xwd_7.xi_dinb.             inv                1.00 
+      107 xcol.xwd_8.xi_dinb.             inv                1.00 
+      108 xcol.xwd_9.xi_dinb.             inv                1.00 
+      109 xcol.xwd_10.xi_dinb.            inv                1.00 
+      110 xcol.xwd_11.xi_dinb.            inv                1.00 
+      111 xcol.xwd_12.xi_dinb.            inv                1.00 
+      112 xcol.xwd_13.xi_dinb.            inv                1.00 
+      113 xcol.xwd_14.xi_dinb.            inv                1.00 
+      114 xcol.xwd_15.xi_dinb.            inv                1.00 
+      115 xcol.xol_0.xi_clk.              inv                1.00 
+      116 xcol.xol_0.xi1.                 inv                1.00 
+      117 xcol.xol_0.xi2.                 inv                1.00 
+      118 xcol.xol_1.xi_clk.              inv                1.00 
+      119 xcol.xol_1.xi1.                 inv                1.00 
+      120 xcol.xol_1.xi2.                 inv                1.00 
+      121 xcol.xol_2.xi_clk.              inv                1.00 
+      122 xcol.xol_2.xi1.                 inv                1.00 
+      123 xcol.xol_2.xi2.                 inv                1.00 
+      124 xcol.xol_3.xi_clk.              inv                1.00 
+      125 xcol.xol_3.xi1.                 inv                1.00 
+      126 xcol.xol_3.xi2.                 inv                1.00 
+      127 xcol.xol_4.xi_clk.              inv                1.00 
+      128 xcol.xol_4.xi1.                 inv                1.00 
+      129 xcol.xol_4.xi2.                 inv                1.00 
+      130 xcol.xol_5.xi_clk.              inv                1.00 
+      131 xcol.xol_5.xi1.                 inv                1.00 
+      132 xcol.xol_5.xi2.                 inv                1.00 
+      133 xcol.xol_6.xi_clk.              inv                1.00 
+      134 xcol.xol_6.xi1.                 inv                1.00 
+      135 xcol.xol_6.xi2.                 inv                1.00 
+      136 xcol.xol_7.xi_clk.              inv                1.00 
+      137 xcol.xol_7.xi1.                 inv                1.00 
+      138 xcol.xol_7.xi2.                 inv                1.00 
+      139 xcol.xol_8.xi_clk.              inv                1.00 
+      140 xcol.xol_8.xi1.                 inv                1.00 
+      141 xcol.xol_8.xi2.                 inv                1.00 
+      142 xcol.xol_9.xi_clk.              inv                1.00 
+      143 xcol.xol_9.xi1.                 inv                1.00 
+      144 xcol.xol_9.xi2.                 inv                1.00 
+      145 xcol.xol_10.xi_clk.             inv                1.00 
+      146 xcol.xol_10.xi1.                inv                1.00 
+      147 xcol.xol_10.xi2.                inv                1.00 
+      148 xcol.xol_11.xi_clk.             inv                1.00 
+      149 xcol.xol_11.xi1.                inv                1.00 
+      150 xcol.xol_11.xi2.                inv                1.00 
+      151 xcol.xol_12.xi_clk.             inv                1.00 
+      152 xcol.xol_12.xi1.                inv                1.00 
+      153 xcol.xol_12.xi2.                inv                1.00 
+      154 xcol.xol_13.xi_clk.             inv                1.00 
+      155 xcol.xol_13.xi1.                inv                1.00 
+      156 xcol.xol_13.xi2.                inv                1.00 
+      157 xcol.xol_14.xi_clk.             inv                1.00 
+      158 xcol.xol_14.xi1.                inv                1.00 
+      159 xcol.xol_14.xi2.                inv                1.00 
+      160 xcol.xol_15.xi_clk.             inv                1.00 
+      161 xcol.xol_15.xi1.                inv                1.00 
+      162 xcol.xol_15.xi2.                inv                1.00 
+  **info** (sim/tb_column_block.sp:28) DC voltage reset to initial transient source value in source 0:vclklat. new dc=0.0000D+00
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 15
+ file=sim/tb_column_block.pa0
+
+ ******
+ * ------------------------------------------------------------------
+
+ ****** transient analysis tnom=  25.000 temp=  25.000 ******
+ bl0_at_sae= 639.9252m
+ blb0_at_sae= 699.4524m
+ dv_bl_read=  59.5272m
+ sout0_read= 193.9094m
+ q0_read=   1.0900u
+ bl0_pre_recov= 682.0517m
+ blb0_pre_recov= 684.0671m
+ dbl0_wr= 681.3942m
+ dblb0_wr= 133.1619m
+ dv_write= 548.2324m
+
+          ***** job concluded
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: AMD EPYC 7713 64-Core Processor
+ cpu MHz	: 1500.000
+  
+ OS:
+ Linux version 3.10.0-1160.88.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) ) #1 SMP Tue Mar 7 15:41:52 UTC 2023
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :   256
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =     281 # elements   =     698
+  # resistors   =      16 # capacitors =      64 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =      23
+  # curr_srcs   =       1 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =     594 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.00           1           0
+  transient          0.65        1501         568         220 rev=        16
+  readin             0.02
+  errchk             0.03
+  setup              0.02
+  output             0.00
+
+
+           peak memory used        407.43 megabytes
+           total cpu time            0.75 seconds
+           total elapsed time        0.86 seconds
+           job started at     22:57:44 06/27/2026
+           job ended   at     22:57:44 06/27/2026
+           job total runtime         0.86 seconds
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        0.10(s)
