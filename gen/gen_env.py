@@ -89,6 +89,11 @@ def gen_globals():
 * comfortably within a 500 ps WL-enable window inside the 1 ns cycle.
 .param NFIN_WLD_P     = 4         $ WL driver output PMOS fins
 .param NFIN_WLD_N     = 4         $ WL driver output NMOS fins
+
+* ---- Task D: control block gate sizing (fin counts) ----------------------
+* 2-input NAND (nand2): 2-stack NMOS is milder than nand3; use 2 fins for speed.
+.param NFIN_ND2_P     = 1         $ nand2 PMOS fins (parallel, 1 fin OK)
+.param NFIN_ND2_N     = 2         $ nand2 NMOS fins (2-deep stack, boosted)
 """
     C.write_file(os.path.join(C.PARAMS, "globals.inc"), txt, "gen_env")
 

@@ -17,6 +17,7 @@ import gen_cells
 import gen_array
 import gen_column_block
 import gen_row_block
+import gen_control
 import gen_tb
 
 
@@ -31,6 +32,8 @@ def main():
     gen_column_block.main()
     print("Generating cells/nand3.sp, wl_driver.sp, row_decoder_6to64.sp, blocks/row_block.sp ...")
     gen_row_block.main()
+    print("Generating cells/nand2.sp, blocks/control.sp ...")
+    gen_control.main()
     print("Generating testbenches ...")
     gen_tb.main()
     print("Done.")

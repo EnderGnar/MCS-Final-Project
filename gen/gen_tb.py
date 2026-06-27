@@ -543,11 +543,163 @@ def gen_tb_row_block():
     C.write_file(os.path.join(C.SIM, "tb_row_block.sp"), txt, "gen_tb")
 
 
+def gen_tb_control():
+    """Task D: control-block waveform testbench.
+
+    Four 1 ns cycles, each testing a different operating condition.
+    Clock: PULSE with 50% duty cycle (active HIGH from ~Trf to ~500p per cycle).
+
+      Cycle 0 (t=0..1n): READ  -- en_in=1, wen=0, rep_done=0
+        Verify pcb deasserts before en; sae fires (delay-chain path); clk_lat pulses.
+      Cycle 1 (t=1..2n): READ  -- same, second read to confirm repeatability.
+      Cycle 2 (t=2..3n): WRITE -- en_in=1, wen=1
+        Verify wr_en goes HIGH, sae stays LOW (rd=0 gates sae and clk_lat).
+      Cycle 3 (t=3..4n): DISABLED -- en_in=0, wen=0
+        Verify en=0 and all downstream signals are suppressed.
+
+    rep_done=0 throughout (Task E not yet connected); sae fires from delay chain.
+
+    Measurements
+    ------------
+    * pcb_rise_delay  : time(pcb=VDD/2 rise) - time(clk=VDD/2 rise)   [cycle 0]
+    * en_rise_delay   : time(en=VDD/2 rise)  - time(clk=VDD/2 rise)   [cycle 0]
+      => non-overlap margin = en_rise_delay - pcb_rise_delay  (must be > 0)
+    * sae_delay       : time(sae=VDD/2 rise) - time(en=VDD/2 rise)    [cycle 0]
+    * clk_lat_delay   : time(clk_lat=VDD/2 rise) - time(sae=VDD/2 rise) [cycle 0]
+    * sae_c0, wr_en_c0, pcb_c0, en_c0 : spot-check at T_MEAS in read cycle
+    * wr_en_c2, sae_c2 : spot-check in write cycle (wr_en HIGH, sae LOW)
+    * en_c3            : en LOW when en_in=0 (disabled)
+    """
+    Tcyc      = 1000   # ps per test cycle
+    T_CLK_DLY = 100    # ps: clock delay in PULSE statement (before first rise)
+    T_CLK_PW  = 450    # ps: clock pulse width (HIGH time)
+    T_MEAS    = 500    # ps within cycle for spot-check (well after all signals settle)
+    NCYCLES   = 4
+
+    def ps(t): return "{}p".format(t)
+
+    lines = []
+    lines.append("* tb_control.sp -- Task D: control-block waveform test.")
+    lines.append("* Run from project root: hspice sim/tb_control.sp -o sim/tb_control")
+    lines.append("")
+
+    for f in [
+        "models/models.inc",
+        "params/globals.inc",
+        "cells/inv.sp",
+        "cells/nand2.sp",
+        "cells/nand3.sp",
+        "blocks/control.sp",
+    ]:
+        lines.append(".include '{}'".format(f))
+    lines.append("")
+
+    lines.append("* --- supplies ---")
+    lines.append("Vvdd vdd 0 DC VDD")
+    lines.append("Vvss vss 0 DC 0")
+    lines.append("")
+
+    lines.append("* --- clock: 1 GHz, 50% duty cycle (Trf=50p edges) ---")
+    lines.append(
+        "Vclk clk 0 PULSE(0 VDD {td} Trf Trf {pw} Tcycle)".format(
+            td=ps(T_CLK_DLY), pw=ps(T_CLK_PW)
+        )
+    )
+    lines.append("")
+
+    # en_in: HIGH for cycles 0-2, LOW for cycle 3
+    lines.append("* --- en_in: HIGH (cycles 0-2), LOW (cycle 3 = disabled) ---")
+    t_ein_off = 3 * Tcyc
+    lines.append("Vein en_in 0 PWL(0p VDD {t1} VDD {t2} 0 {tend} 0)".format(
+        t1=ps(t_ein_off - 5), t2=ps(t_ein_off), tend=ps(NCYCLES * Tcyc)
+    ))
+    lines.append("")
+
+    # wen: LOW (read) cycles 0-1, HIGH (write) cycle 2, LOW cycle 3
+    lines.append("* --- wen: 0=read (c0,c1,c3), 1=write (c2) ---")
+    t_wen_on  = 2 * Tcyc
+    t_wen_off = 3 * Tcyc
+    lines.append(
+        "Vwen wen 0 PWL(0p 0 {t1} 0 {t2} VDD {t3} VDD {t4} 0 {tend} 0)".format(
+            t1=ps(t_wen_on - 5),  t2=ps(t_wen_on),
+            t3=ps(t_wen_off - 5), t4=ps(t_wen_off),
+            tend=ps(NCYCLES * Tcyc)
+        )
+    )
+    lines.append("")
+
+    lines.append("* --- rep_done = 0 (Task E not connected; delay chain drives sae) ---")
+    lines.append("Vrepd rep_done 0 DC 0")
+    lines.append("")
+
+    # DUT
+    lines.append("* --- DUT ---")
+    lines.append("XCTRL clk en_in wen")
+    lines.append("+ en pcb wr_en sae clk_lat")
+    lines.append("+ rep_done")
+    lines.append("+ vdd vss  control")
+    lines.append("")
+
+    lines.append(".tran 1p {}".format(ps(NCYCLES * Tcyc)))
+    lines.append("")
+
+    lines.append("* --- measurements ---")
+
+    # Timing: TRIG/TARG from clk and en rising edges (cycle 0)
+    lines.append("* [Cycle 0 timing] pcb and en rise delays from clk (verify non-overlap).")
+    lines.append(".measure tran pcb_rise_dly")
+    lines.append("+  TRIG v(clk) VAL='VDD/2' RISE=1")
+    lines.append("+  TARG v(pcb) VAL='VDD/2' RISE=1")
+    lines.append(".measure tran en_rise_dly")
+    lines.append("+  TRIG v(clk) VAL='VDD/2' RISE=1")
+    lines.append("+  TARG v(en)  VAL='VDD/2' RISE=1")
+    lines.append("* non-overlap margin = en_rise_dly - pcb_rise_dly  (must be > 0)")
+    lines.append("")
+
+    lines.append("* [Cycle 0 timing] sae fires after en; clk_lat fires after sae.")
+    lines.append(".measure tran sae_delay")
+    lines.append("+  TRIG v(en)  VAL='VDD/2' RISE=1")
+    lines.append("+  TARG v(sae) VAL='VDD/2' RISE=1")
+    lines.append(".measure tran clk_lat_delay")
+    lines.append("+  TRIG v(sae)     VAL='VDD/2' RISE=1")
+    lines.append("+  TARG v(clk_lat) VAL='VDD/2' RISE=1")
+    lines.append("")
+
+    # Spot checks at T_MEAS within each cycle
+    t_c0 = T_MEAS
+    t_c2 = 2 * Tcyc + T_MEAS
+    t_c3 = 3 * Tcyc + T_MEAS
+
+    lines.append("* [Cycle 0 spot] Read cycle: pcb HIGH, en HIGH, wr_en LOW, sae HIGH, clk_lat 0 or 1.")
+    lines.append(".measure tran pcb_c0    FIND v(pcb)     AT={}".format(ps(t_c0)))
+    lines.append(".measure tran en_c0     FIND v(en)      AT={}".format(ps(t_c0)))
+    lines.append(".measure tran wr_en_c0  FIND v(wr_en)   AT={}".format(ps(t_c0)))
+    lines.append(".measure tran sae_c0    FIND v(sae)     AT={}".format(ps(t_c0)))
+    lines.append("")
+
+    lines.append("* [Cycle 2 spot] Write cycle: wr_en HIGH, sae LOW (rd=0 gates sae).")
+    lines.append(".measure tran wr_en_c2  FIND v(wr_en)   AT={}".format(ps(t_c2)))
+    lines.append(".measure tran sae_c2    FIND v(sae)     AT={}".format(ps(t_c2)))
+    lines.append("")
+
+    lines.append("* [Cycle 3 spot] Disabled: en LOW (en_in=0 suppresses everything).")
+    lines.append(".measure tran en_c3     FIND v(en)      AT={}".format(ps(t_c3)))
+    lines.append(".measure tran pcb_c3    FIND v(pcb)     AT={}".format(ps(t_c3)))
+    lines.append("")
+
+    lines.append(".option post=2 nomod")
+    lines.append(".end")
+
+    txt = "\n".join(lines) + "\n"
+    C.write_file(os.path.join(C.SIM, "tb_control.sp"), txt, "gen_tb")
+
+
 def main():
     gen_tb_input_buffer()
     gen_tb_array()
     gen_tb_column_block()
     gen_tb_row_block()
+    gen_tb_control()
 
 
 if __name__ == "__main__":
