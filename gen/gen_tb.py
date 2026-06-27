@@ -375,10 +375,179 @@ def gen_tb_column_block():
     C.write_file(os.path.join(C.SIM, "tb_column_block.sp"), txt, "gen_tb")
 
 
+def gen_tb_row_block():
+    """Task C: row-block functional/timing testbench.
+
+    Four sequential 1 ns cycles, each testing a different address:
+      Cycle 0 (t=0..1n):   addr=0  (a1..a6=0)  -> wl0  HIGH during en pulse
+      Cycle 1 (t=1..2n):   addr=1  (a1=1 only)  -> wl1  HIGH during en pulse
+      Cycle 2 (t=2..3n):   addr=63 (a1..a6=1)   -> wl63 HIGH during en pulse
+      Cycle 3 (t=3..4n):   addr=0, en=0          -> ALL WLs LOW
+
+    Within each active cycle en pulses from T_EN_ON to T_EN_OFF (ps from
+    cycle start); measurements are taken at T_MEAS (midpoint of en window).
+
+    Measurements verify:
+      * Selected WL high  (> 0.9*VDD) during en pulse
+      * Neighbour / opposite WLs LOW  (< 0.1*VDD, one-hot check)
+      * en=0 -> wl0 and wl63 both LOW  (no WL fires during precharge)
+      * wl0 rise time < 300 ps  (timing budget for 1 GHz cycle)
+    """
+    NROWS    = 64
+    NCYCLES  = 4
+    Tcyc     = 1000   # ps per test cycle
+    T_EN_ON  = 400    # ps from cycle start when en asserts
+    T_EN_OFF = 900    # ps from cycle start when en deasserts
+    T_MEAS   = 650    # ps from cycle start for voltage measurements
+
+    # Test cases: (addr_0indexed, en_active) for each cycle.
+    # addr bit k (0-indexed) corresponds to a(k+1): addr >> k & 1.
+    test_addrs = [0, 1, 63, 0]   # cycle 3: addr=0 but en=0
+
+    def ps(t): return "{}p".format(t)
+
+    def pwl_addr_bit(bit_idx):
+        """Build PWL string for address bit `bit_idx` (0=a1, 1=a2, ..., 5=a6)."""
+        vals = [(cyc * Tcyc, (addr >> bit_idx) & 1)
+                for cyc, addr in enumerate(test_addrs)]
+        points = []
+        for i, (t, v) in enumerate(vals):
+            if i == 0:
+                points.append((t, v))
+            else:
+                prev_v = vals[i - 1][1]
+                if prev_v != v:
+                    points.append((t - 5, prev_v))
+                    points.append((t, v))
+        # tail: extend to end of simulation
+        points.append((NCYCLES * Tcyc, vals[-1][1]))
+        return "PWL(" + " ".join(
+            "{} {}".format(ps(t), "VDD" if v else "0")
+            for t, v in points
+        ) + ")"
+
+    def pwl_en():
+        """EN pulses in cycles 0-2; LOW for cycle 3 (precharge disable test)."""
+        pts = [(0, 0)]
+        for cyc in range(NCYCLES - 1):   # cycles 0, 1, 2
+            t0 = cyc * Tcyc
+            pts += [
+                (t0 + T_EN_ON  - 5, 0),
+                (t0 + T_EN_ON,      1),
+                (t0 + T_EN_OFF - 5, 1),
+                (t0 + T_EN_OFF,     0),
+            ]
+        pts.append((NCYCLES * Tcyc, 0))
+        return "PWL(" + " ".join(
+            "{} {}".format(ps(t), "VDD" if v else "0")
+            for t, v in pts
+        ) + ")"
+
+    lines = []
+    lines.append("* tb_row_block.sp -- Task C: row-block decode + timing test.")
+    lines.append("* Run from project root: hspice sim/tb_row_block.sp -o sim/tb_row_block")
+    lines.append("")
+
+    for f in [
+        "models/models.inc",
+        "params/globals.inc",
+        "cells/inv.sp",
+        "cells/nand3.sp",
+        "cells/wl_driver.sp",
+        "cells/row_decoder_6to64.sp",
+        "blocks/row_block.sp",
+    ]:
+        lines.append(".include '{}'".format(f))
+    lines.append("")
+
+    lines.append("* --- supplies ---")
+    lines.append("Vvdd vdd 0 DC VDD")
+    lines.append("Vvss vss 0 DC 0")
+    lines.append("")
+
+    # Address stimuli
+    lines.append("* --- address stimuli (a1=A[1]=LSB, a6=A[6]=MSB) ---")
+    lines.append("* Test sequence: addr=0 (c0), addr=1 (c1), addr=63 (c2), addr=0/en=0 (c3).")
+    for i in range(6):
+        bit_name = "a{}".format(i + 1)
+        pwl = pwl_addr_bit(i)
+        lines.append("V{bn} {bn} 0 {pwl}".format(bn=bit_name, pwl=pwl))
+    lines.append("")
+
+    # EN stimulus
+    lines.append("* --- en: active-HIGH enable; LOW during precharge (cycle 3 = en=0 test) ---")
+    lines.append("Ven en 0 {}".format(pwl_en()))
+    lines.append("")
+
+    # WL load caps (model the 32-bitcell-per-row capacitance)
+    lines.append("* --- WL load caps (C_WL per WL, models 32 bitcells + wiring) ---")
+    for r in range(NROWS):
+        lines.append("Cwl_tb_{r}  wl{r}  vss  C_WL".format(r=r))
+    lines.append("")
+
+    # DUT
+    wl_nodes = " ".join("wl{}".format(r) for r in range(NROWS))
+    lines.append("* --- DUT ---")
+    lines.append("XROW")
+    lines.append("+ a1 a2 a3 a4 a5 a6 en")
+    lines.append("+ " + wl_nodes)
+    lines.append("+ vdd vss  row_block")
+    lines.append("")
+
+    lines.append(".tran 1p {}".format(ps(NCYCLES * Tcyc)))
+    lines.append("")
+
+    lines.append("* --- measurements ---")
+
+    # Cycle 0: addr=0 -> wl0 should be HIGH; wl1, wl63 LOW
+    t0 = T_MEAS
+    lines.append("* Cycle 0 (addr=0): wl0 HIGH, wl1/wl63 LOW.")
+    lines.append(".measure tran wl0_c0    FIND v(wl0)  AT={}".format(ps(t0)))
+    lines.append(".measure tran wl1_c0    FIND v(wl1)  AT={}".format(ps(t0)))
+    lines.append(".measure tran wl63_c0   FIND v(wl63) AT={}".format(ps(t0)))
+    lines.append("")
+
+    # WL0 rise time (cycle 0, first rising edge)
+    lines.append("* WL0 rise time (10%->90% VDD, must be < 300 ps for 1 GHz budget).")
+    lines.append(".measure tran wl0_tr")
+    lines.append("+  TRIG v(wl0) VAL='0.1*VDD' RISE=1")
+    lines.append("+  TARG v(wl0) VAL='0.9*VDD' RISE=1")
+    lines.append("")
+
+    # Cycle 1: addr=1 -> wl1 HIGH; wl0 LOW
+    t1 = Tcyc + T_MEAS
+    lines.append("* Cycle 1 (addr=1): wl1 HIGH, wl0 LOW.")
+    lines.append(".measure tran wl1_c1    FIND v(wl1)  AT={}".format(ps(t1)))
+    lines.append(".measure tran wl0_c1    FIND v(wl0)  AT={}".format(ps(t1)))
+    lines.append("")
+
+    # Cycle 2: addr=63 -> wl63 HIGH; wl0, wl62 LOW
+    t2 = 2 * Tcyc + T_MEAS
+    lines.append("* Cycle 2 (addr=63): wl63 HIGH, wl0/wl62 LOW.")
+    lines.append(".measure tran wl63_c2   FIND v(wl63) AT={}".format(ps(t2)))
+    lines.append(".measure tran wl0_c2    FIND v(wl0)  AT={}".format(ps(t2)))
+    lines.append(".measure tran wl62_c2   FIND v(wl62) AT={}".format(ps(t2)))
+    lines.append("")
+
+    # Cycle 3: en=0, addr=0 -> all WLs should stay LOW
+    t3 = 3 * Tcyc + T_MEAS
+    lines.append("* Cycle 3 (en=0): no WL should assert (precharge-disable check).")
+    lines.append(".measure tran wl0_c3    FIND v(wl0)  AT={}".format(ps(t3)))
+    lines.append(".measure tran wl63_c3   FIND v(wl63) AT={}".format(ps(t3)))
+    lines.append("")
+
+    lines.append(".option post=2 nomod")
+    lines.append(".end")
+
+    txt = "\n".join(lines) + "\n"
+    C.write_file(os.path.join(C.SIM, "tb_row_block.sp"), txt, "gen_tb")
+
+
 def main():
     gen_tb_input_buffer()
     gen_tb_array()
     gen_tb_column_block()
+    gen_tb_row_block()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,596 @@
+ ****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+  Copyright (c) 1986 - 2026 by Synopsys, Inc. All Rights Reserved.              
+  This software and the associated documentation are proprietary
+  to Synopsys, Inc. This software may only be used in accordance
+  with the terms and conditions of a written license agreement with
+  Synopsys, Inc. All other use, reproduction, or distribution of
+  this software is strictly prohibited.
+  Input File: sim/tb_row_block.sp                                               
+  Command line options: /RAID2/cad/synopsys/hspice/2020.03-sp2-2/hspice/linux64/hspice sim/tb_row_block.sp -o sim/tb_row_block
+  Start time: Sat Jun 27 23:27:19 2026
+ lic:  
+ lic: FLEXlm: SDK_12.6 
+ lic: USER:   es26mcs052           HOSTNAME: ee25 
+ lic: HOSTID: "d85ed3efc15f"       PID:      133532 
+ lic: Using FLEXlm license file: 
+ lic: 26585@lshc 
+ lic: Checkout 1 hspice 
+ lic: License/Maintenance for hspice will expire on 14-jun-2027/2026.03 
+ lic: 490(in_use)/1235(total) FLOATING license(s) on SERVER 26585@lshc 
+ lic:   
+1****** HSPICE -- Q-2020.03-SP2-2 linux64 (Nov  1 2020) ******                  
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** circuit name directory
+ circuit number to circuit name directory
+   number circuitname                     definition         multiplier
+        0 main circuit
+        1 xrow.                           row_block          1.00 
+        2 xrow.xdec.                      row_decoder_6to64
+                                                                 1.00 
+        3 xrow.xwld_0.                    wl_driver          1.00 
+        4 xrow.xwld_1.                    wl_driver          1.00 
+        5 xrow.xwld_2.                    wl_driver          1.00 
+        6 xrow.xwld_3.                    wl_driver          1.00 
+        7 xrow.xwld_4.                    wl_driver          1.00 
+        8 xrow.xwld_5.                    wl_driver          1.00 
+        9 xrow.xwld_6.                    wl_driver          1.00 
+       10 xrow.xwld_7.                    wl_driver          1.00 
+       11 xrow.xwld_8.                    wl_driver          1.00 
+       12 xrow.xwld_9.                    wl_driver          1.00 
+       13 xrow.xwld_10.                   wl_driver          1.00 
+       14 xrow.xwld_11.                   wl_driver          1.00 
+       15 xrow.xwld_12.                   wl_driver          1.00 
+       16 xrow.xwld_13.                   wl_driver          1.00 
+       17 xrow.xwld_14.                   wl_driver          1.00 
+       18 xrow.xwld_15.                   wl_driver          1.00 
+       19 xrow.xwld_16.                   wl_driver          1.00 
+       20 xrow.xwld_17.                   wl_driver          1.00 
+       21 xrow.xwld_18.                   wl_driver          1.00 
+       22 xrow.xwld_19.                   wl_driver          1.00 
+       23 xrow.xwld_20.                   wl_driver          1.00 
+       24 xrow.xwld_21.                   wl_driver          1.00 
+       25 xrow.xwld_22.                   wl_driver          1.00 
+       26 xrow.xwld_23.                   wl_driver          1.00 
+       27 xrow.xwld_24.                   wl_driver          1.00 
+       28 xrow.xwld_25.                   wl_driver          1.00 
+       29 xrow.xwld_26.                   wl_driver          1.00 
+       30 xrow.xwld_27.                   wl_driver          1.00 
+       31 xrow.xwld_28.                   wl_driver          1.00 
+       32 xrow.xwld_29.                   wl_driver          1.00 
+       33 xrow.xwld_30.                   wl_driver          1.00 
+       34 xrow.xwld_31.                   wl_driver          1.00 
+       35 xrow.xwld_32.                   wl_driver          1.00 
+       36 xrow.xwld_33.                   wl_driver          1.00 
+       37 xrow.xwld_34.                   wl_driver          1.00 
+       38 xrow.xwld_35.                   wl_driver          1.00 
+       39 xrow.xwld_36.                   wl_driver          1.00 
+       40 xrow.xwld_37.                   wl_driver          1.00 
+       41 xrow.xwld_38.                   wl_driver          1.00 
+       42 xrow.xwld_39.                   wl_driver          1.00 
+       43 xrow.xwld_40.                   wl_driver          1.00 
+       44 xrow.xwld_41.                   wl_driver          1.00 
+       45 xrow.xwld_42.                   wl_driver          1.00 
+       46 xrow.xwld_43.                   wl_driver          1.00 
+       47 xrow.xwld_44.                   wl_driver          1.00 
+       48 xrow.xwld_45.                   wl_driver          1.00 
+       49 xrow.xwld_46.                   wl_driver          1.00 
+       50 xrow.xwld_47.                   wl_driver          1.00 
+       51 xrow.xwld_48.                   wl_driver          1.00 
+       52 xrow.xwld_49.                   wl_driver          1.00 
+       53 xrow.xwld_50.                   wl_driver          1.00 
+       54 xrow.xwld_51.                   wl_driver          1.00 
+       55 xrow.xwld_52.                   wl_driver          1.00 
+       56 xrow.xwld_53.                   wl_driver          1.00 
+       57 xrow.xwld_54.                   wl_driver          1.00 
+       58 xrow.xwld_55.                   wl_driver          1.00 
+       59 xrow.xwld_56.                   wl_driver          1.00 
+       60 xrow.xwld_57.                   wl_driver          1.00 
+       61 xrow.xwld_58.                   wl_driver          1.00 
+       62 xrow.xwld_59.                   wl_driver          1.00 
+       63 xrow.xwld_60.                   wl_driver          1.00 
+       64 xrow.xwld_61.                   wl_driver          1.00 
+       65 xrow.xwld_62.                   wl_driver          1.00 
+       66 xrow.xwld_63.                   wl_driver          1.00 
+       67 xrow.xdec.xi_a1b.               inv                1.00 
+       68 xrow.xdec.xi_a2b.               inv                1.00 
+       69 xrow.xdec.xi_a3b.               inv                1.00 
+       70 xrow.xdec.xi_a4b.               inv                1.00 
+       71 xrow.xdec.xi_a5b.               inv                1.00 
+       72 xrow.xdec.xi_a6b.               inv                1.00 
+       73 xrow.xdec.xnd3_lo_0.            nand3              1.00 
+       74 xrow.xdec.xi_lo_0.              inv                1.00 
+       75 xrow.xdec.xnd3_lo_1.            nand3              1.00 
+       76 xrow.xdec.xi_lo_1.              inv                1.00 
+       77 xrow.xdec.xnd3_lo_2.            nand3              1.00 
+       78 xrow.xdec.xi_lo_2.              inv                1.00 
+       79 xrow.xdec.xnd3_lo_3.            nand3              1.00 
+       80 xrow.xdec.xi_lo_3.              inv                1.00 
+       81 xrow.xdec.xnd3_lo_4.            nand3              1.00 
+       82 xrow.xdec.xi_lo_4.              inv                1.00 
+       83 xrow.xdec.xnd3_lo_5.            nand3              1.00 
+       84 xrow.xdec.xi_lo_5.              inv                1.00 
+       85 xrow.xdec.xnd3_lo_6.            nand3              1.00 
+       86 xrow.xdec.xi_lo_6.              inv                1.00 
+       87 xrow.xdec.xnd3_lo_7.            nand3              1.00 
+       88 xrow.xdec.xi_lo_7.              inv                1.00 
+       89 xrow.xdec.xnd3_hi_0.            nand3              1.00 
+       90 xrow.xdec.xi_hi_0.              inv                1.00 
+       91 xrow.xdec.xnd3_hi_1.            nand3              1.00 
+       92 xrow.xdec.xi_hi_1.              inv                1.00 
+       93 xrow.xdec.xnd3_hi_2.            nand3              1.00 
+       94 xrow.xdec.xi_hi_2.              inv                1.00 
+       95 xrow.xdec.xnd3_hi_3.            nand3              1.00 
+       96 xrow.xdec.xi_hi_3.              inv                1.00 
+       97 xrow.xdec.xnd3_hi_4.            nand3              1.00 
+       98 xrow.xdec.xi_hi_4.              inv                1.00 
+       99 xrow.xdec.xnd3_hi_5.            nand3              1.00 
+      100 xrow.xdec.xi_hi_5.              inv                1.00 
+      101 xrow.xdec.xnd3_hi_6.            nand3              1.00 
+      102 xrow.xdec.xi_hi_6.              inv                1.00 
+      103 xrow.xdec.xnd3_hi_7.            nand3              1.00 
+      104 xrow.xdec.xi_hi_7.              inv                1.00 
+      105 xrow.xdec.xnd3_f_0.             nand3              1.00 
+      106 xrow.xdec.xi_f_0.               inv                1.00 
+      107 xrow.xdec.xnd3_f_1.             nand3              1.00 
+      108 xrow.xdec.xi_f_1.               inv                1.00 
+      109 xrow.xdec.xnd3_f_2.             nand3              1.00 
+      110 xrow.xdec.xi_f_2.               inv                1.00 
+      111 xrow.xdec.xnd3_f_3.             nand3              1.00 
+      112 xrow.xdec.xi_f_3.               inv                1.00 
+      113 xrow.xdec.xnd3_f_4.             nand3              1.00 
+      114 xrow.xdec.xi_f_4.               inv                1.00 
+      115 xrow.xdec.xnd3_f_5.             nand3              1.00 
+      116 xrow.xdec.xi_f_5.               inv                1.00 
+      117 xrow.xdec.xnd3_f_6.             nand3              1.00 
+      118 xrow.xdec.xi_f_6.               inv                1.00 
+      119 xrow.xdec.xnd3_f_7.             nand3              1.00 
+      120 xrow.xdec.xi_f_7.               inv                1.00 
+      121 xrow.xdec.xnd3_f_8.             nand3              1.00 
+      122 xrow.xdec.xi_f_8.               inv                1.00 
+      123 xrow.xdec.xnd3_f_9.             nand3              1.00 
+      124 xrow.xdec.xi_f_9.               inv                1.00 
+      125 xrow.xdec.xnd3_f_10.            nand3              1.00 
+      126 xrow.xdec.xi_f_10.              inv                1.00 
+      127 xrow.xdec.xnd3_f_11.            nand3              1.00 
+      128 xrow.xdec.xi_f_11.              inv                1.00 
+      129 xrow.xdec.xnd3_f_12.            nand3              1.00 
+      130 xrow.xdec.xi_f_12.              inv                1.00 
+      131 xrow.xdec.xnd3_f_13.            nand3              1.00 
+      132 xrow.xdec.xi_f_13.              inv                1.00 
+      133 xrow.xdec.xnd3_f_14.            nand3              1.00 
+      134 xrow.xdec.xi_f_14.              inv                1.00 
+      135 xrow.xdec.xnd3_f_15.            nand3              1.00 
+      136 xrow.xdec.xi_f_15.              inv                1.00 
+      137 xrow.xdec.xnd3_f_16.            nand3              1.00 
+      138 xrow.xdec.xi_f_16.              inv                1.00 
+      139 xrow.xdec.xnd3_f_17.            nand3              1.00 
+      140 xrow.xdec.xi_f_17.              inv                1.00 
+      141 xrow.xdec.xnd3_f_18.            nand3              1.00 
+      142 xrow.xdec.xi_f_18.              inv                1.00 
+      143 xrow.xdec.xnd3_f_19.            nand3              1.00 
+      144 xrow.xdec.xi_f_19.              inv                1.00 
+      145 xrow.xdec.xnd3_f_20.            nand3              1.00 
+      146 xrow.xdec.xi_f_20.              inv                1.00 
+      147 xrow.xdec.xnd3_f_21.            nand3              1.00 
+      148 xrow.xdec.xi_f_21.              inv                1.00 
+      149 xrow.xdec.xnd3_f_22.            nand3              1.00 
+      150 xrow.xdec.xi_f_22.              inv                1.00 
+      151 xrow.xdec.xnd3_f_23.            nand3              1.00 
+      152 xrow.xdec.xi_f_23.              inv                1.00 
+      153 xrow.xdec.xnd3_f_24.            nand3              1.00 
+      154 xrow.xdec.xi_f_24.              inv                1.00 
+      155 xrow.xdec.xnd3_f_25.            nand3              1.00 
+      156 xrow.xdec.xi_f_25.              inv                1.00 
+      157 xrow.xdec.xnd3_f_26.            nand3              1.00 
+      158 xrow.xdec.xi_f_26.              inv                1.00 
+      159 xrow.xdec.xnd3_f_27.            nand3              1.00 
+      160 xrow.xdec.xi_f_27.              inv                1.00 
+      161 xrow.xdec.xnd3_f_28.            nand3              1.00 
+      162 xrow.xdec.xi_f_28.              inv                1.00 
+      163 xrow.xdec.xnd3_f_29.            nand3              1.00 
+      164 xrow.xdec.xi_f_29.              inv                1.00 
+      165 xrow.xdec.xnd3_f_30.            nand3              1.00 
+      166 xrow.xdec.xi_f_30.              inv                1.00 
+      167 xrow.xdec.xnd3_f_31.            nand3              1.00 
+      168 xrow.xdec.xi_f_31.              inv                1.00 
+      169 xrow.xdec.xnd3_f_32.            nand3              1.00 
+      170 xrow.xdec.xi_f_32.              inv                1.00 
+      171 xrow.xdec.xnd3_f_33.            nand3              1.00 
+      172 xrow.xdec.xi_f_33.              inv                1.00 
+      173 xrow.xdec.xnd3_f_34.            nand3              1.00 
+      174 xrow.xdec.xi_f_34.              inv                1.00 
+      175 xrow.xdec.xnd3_f_35.            nand3              1.00 
+      176 xrow.xdec.xi_f_35.              inv                1.00 
+      177 xrow.xdec.xnd3_f_36.            nand3              1.00 
+      178 xrow.xdec.xi_f_36.              inv                1.00 
+      179 xrow.xdec.xnd3_f_37.            nand3              1.00 
+      180 xrow.xdec.xi_f_37.              inv                1.00 
+      181 xrow.xdec.xnd3_f_38.            nand3              1.00 
+      182 xrow.xdec.xi_f_38.              inv                1.00 
+      183 xrow.xdec.xnd3_f_39.            nand3              1.00 
+      184 xrow.xdec.xi_f_39.              inv                1.00 
+      185 xrow.xdec.xnd3_f_40.            nand3              1.00 
+      186 xrow.xdec.xi_f_40.              inv                1.00 
+      187 xrow.xdec.xnd3_f_41.            nand3              1.00 
+      188 xrow.xdec.xi_f_41.              inv                1.00 
+      189 xrow.xdec.xnd3_f_42.            nand3              1.00 
+      190 xrow.xdec.xi_f_42.              inv                1.00 
+      191 xrow.xdec.xnd3_f_43.            nand3              1.00 
+      192 xrow.xdec.xi_f_43.              inv                1.00 
+      193 xrow.xdec.xnd3_f_44.            nand3              1.00 
+      194 xrow.xdec.xi_f_44.              inv                1.00 
+      195 xrow.xdec.xnd3_f_45.            nand3              1.00 
+      196 xrow.xdec.xi_f_45.              inv                1.00 
+      197 xrow.xdec.xnd3_f_46.            nand3              1.00 
+      198 xrow.xdec.xi_f_46.              inv                1.00 
+      199 xrow.xdec.xnd3_f_47.            nand3              1.00 
+      200 xrow.xdec.xi_f_47.              inv                1.00 
+      201 xrow.xdec.xnd3_f_48.            nand3              1.00 
+      202 xrow.xdec.xi_f_48.              inv                1.00 
+      203 xrow.xdec.xnd3_f_49.            nand3              1.00 
+      204 xrow.xdec.xi_f_49.              inv                1.00 
+      205 xrow.xdec.xnd3_f_50.            nand3              1.00 
+      206 xrow.xdec.xi_f_50.              inv                1.00 
+      207 xrow.xdec.xnd3_f_51.            nand3              1.00 
+      208 xrow.xdec.xi_f_51.              inv                1.00 
+      209 xrow.xdec.xnd3_f_52.            nand3              1.00 
+      210 xrow.xdec.xi_f_52.              inv                1.00 
+      211 xrow.xdec.xnd3_f_53.            nand3              1.00 
+      212 xrow.xdec.xi_f_53.              inv                1.00 
+      213 xrow.xdec.xnd3_f_54.            nand3              1.00 
+      214 xrow.xdec.xi_f_54.              inv                1.00 
+      215 xrow.xdec.xnd3_f_55.            nand3              1.00 
+      216 xrow.xdec.xi_f_55.              inv                1.00 
+      217 xrow.xdec.xnd3_f_56.            nand3              1.00 
+      218 xrow.xdec.xi_f_56.              inv                1.00 
+      219 xrow.xdec.xnd3_f_57.            nand3              1.00 
+      220 xrow.xdec.xi_f_57.              inv                1.00 
+      221 xrow.xdec.xnd3_f_58.            nand3              1.00 
+      222 xrow.xdec.xi_f_58.              inv                1.00 
+      223 xrow.xdec.xnd3_f_59.            nand3              1.00 
+      224 xrow.xdec.xi_f_59.              inv                1.00 
+      225 xrow.xdec.xnd3_f_60.            nand3              1.00 
+      226 xrow.xdec.xi_f_60.              inv                1.00 
+      227 xrow.xdec.xnd3_f_61.            nand3              1.00 
+      228 xrow.xdec.xi_f_61.              inv                1.00 
+      229 xrow.xdec.xnd3_f_62.            nand3              1.00 
+      230 xrow.xdec.xi_f_62.              inv                1.00 
+      231 xrow.xdec.xnd3_f_63.            nand3              1.00 
+      232 xrow.xdec.xi_f_63.              inv                1.00 
+      233 xrow.xwld_0.xi1.                inv                1.00 
+      234 xrow.xwld_1.xi1.                inv                1.00 
+      235 xrow.xwld_2.xi1.                inv                1.00 
+      236 xrow.xwld_3.xi1.                inv                1.00 
+      237 xrow.xwld_4.xi1.                inv                1.00 
+      238 xrow.xwld_5.xi1.                inv                1.00 
+      239 xrow.xwld_6.xi1.                inv                1.00 
+      240 xrow.xwld_7.xi1.                inv                1.00 
+      241 xrow.xwld_8.xi1.                inv                1.00 
+      242 xrow.xwld_9.xi1.                inv                1.00 
+      243 xrow.xwld_10.xi1.               inv                1.00 
+      244 xrow.xwld_11.xi1.               inv                1.00 
+      245 xrow.xwld_12.xi1.               inv                1.00 
+      246 xrow.xwld_13.xi1.               inv                1.00 
+      247 xrow.xwld_14.xi1.               inv                1.00 
+      248 xrow.xwld_15.xi1.               inv                1.00 
+      249 xrow.xwld_16.xi1.               inv                1.00 
+      250 xrow.xwld_17.xi1.               inv                1.00 
+      251 xrow.xwld_18.xi1.               inv                1.00 
+      252 xrow.xwld_19.xi1.               inv                1.00 
+      253 xrow.xwld_20.xi1.               inv                1.00 
+      254 xrow.xwld_21.xi1.               inv                1.00 
+      255 xrow.xwld_22.xi1.               inv                1.00 
+      256 xrow.xwld_23.xi1.               inv                1.00 
+      257 xrow.xwld_24.xi1.               inv                1.00 
+      258 xrow.xwld_25.xi1.               inv                1.00 
+      259 xrow.xwld_26.xi1.               inv                1.00 
+      260 xrow.xwld_27.xi1.               inv                1.00 
+      261 xrow.xwld_28.xi1.               inv                1.00 
+      262 xrow.xwld_29.xi1.               inv                1.00 
+      263 xrow.xwld_30.xi1.               inv                1.00 
+      264 xrow.xwld_31.xi1.               inv                1.00 
+      265 xrow.xwld_32.xi1.               inv                1.00 
+      266 xrow.xwld_33.xi1.               inv                1.00 
+      267 xrow.xwld_34.xi1.               inv                1.00 
+      268 xrow.xwld_35.xi1.               inv                1.00 
+      269 xrow.xwld_36.xi1.               inv                1.00 
+      270 xrow.xwld_37.xi1.               inv                1.00 
+      271 xrow.xwld_38.xi1.               inv                1.00 
+      272 xrow.xwld_39.xi1.               inv                1.00 
+      273 xrow.xwld_40.xi1.               inv                1.00 
+      274 xrow.xwld_41.xi1.               inv                1.00 
+      275 xrow.xwld_42.xi1.               inv                1.00 
+      276 xrow.xwld_43.xi1.               inv                1.00 
+      277 xrow.xwld_44.xi1.               inv                1.00 
+      278 xrow.xwld_45.xi1.               inv                1.00 
+      279 xrow.xwld_46.xi1.               inv                1.00 
+      280 xrow.xwld_47.xi1.               inv                1.00 
+      281 xrow.xwld_48.xi1.               inv                1.00 
+      282 xrow.xwld_49.xi1.               inv                1.00 
+      283 xrow.xwld_50.xi1.               inv                1.00 
+      284 xrow.xwld_51.xi1.               inv                1.00 
+      285 xrow.xwld_52.xi1.               inv                1.00 
+      286 xrow.xwld_53.xi1.               inv                1.00 
+      287 xrow.xwld_54.xi1.               inv                1.00 
+      288 xrow.xwld_55.xi1.               inv                1.00 
+      289 xrow.xwld_56.xi1.               inv                1.00 
+      290 xrow.xwld_57.xi1.               inv                1.00 
+      291 xrow.xwld_58.xi1.               inv                1.00 
+      292 xrow.xwld_59.xi1.               inv                1.00 
+      293 xrow.xwld_60.xi1.               inv                1.00 
+      294 xrow.xwld_61.xi1.               inv                1.00 
+      295 xrow.xwld_62.xi1.               inv                1.00 
+      296 xrow.xwld_63.xi1.               inv                1.00 
+  **info** (sim/tb_row_block.sp:23) DC voltage reset to initial transient source value in source 0:va1. new dc=0.0000D+00
+             
+ Summary of Linear Res Distribution Info
+ ---------------------------------------
+ |Range          |Total     |Percent(%)|
+ |---------------+----------+----------|
+ |1e+08  ~  1e+09|160       |100.0000  |
+ ---------------------------------------
+              
+             
+ Summary of Linear Cap Distribution Info
+ ---------------------------------------
+ |Range          |Total     |Percent(%)|
+ |---------------+----------+----------|
+ |1e-14  ~  1e-13|64        |100.0000  |
+ ---------------------------------------
+              
+             
+ Summary of Detailed RC Type Statistics
+ -------------------------
+ |Element Type|Number    |
+ |------------+----------|
+ |Constant Res|160       |
+ |            |          |
+ |Constant Cap|64        |
+ -------------------------
+              
+  
+      
+ **info** set option symb=1 internally to help for convergence.
+ *****************************************************************
+ ******  option summary
+ ******
+ runlvl  = 3         bypass  = 2.0000    
+  Opening plot unit= 15
+ file=sim/tb_row_block.pa0
+
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** operating point information tnom=  25.000 temp=  25.000 ******
+ ****** operating point status is voltage   simulation time is     0.     
+      node    =voltage        node    =voltage        node    =voltage
+
+ +  0:a1      =   0.        0:a2      =   0.        0:a3      =   0.     
+ +  0:a4      =   0.        0:a5      =   0.        0:a6      =   0.     
+ +  0:en      =   0.        0:vdd     = 700.0000m   0:vss     =   0.     
+ +  0:wl0     = 131.0114n   0:wl1     = 131.0114n   0:wl10    = 131.0114n
+ +  0:wl11    = 131.0114n   0:wl12    = 131.0114n   0:wl13    = 131.0114n
+ +  0:wl14    = 131.0114n   0:wl15    = 131.0114n   0:wl16    = 131.0114n
+ +  0:wl17    = 131.0114n   0:wl18    = 131.0114n   0:wl19    = 131.0114n
+ +  0:wl2     = 131.0114n   0:wl20    = 131.0114n   0:wl21    = 131.0114n
+ +  0:wl22    = 131.0114n   0:wl23    = 131.0114n   0:wl24    = 131.0114n
+ +  0:wl25    = 131.0114n   0:wl26    = 131.0114n   0:wl27    = 131.0114n
+ +  0:wl28    = 131.0114n   0:wl29    = 131.0114n   0:wl3     = 131.0114n
+ +  0:wl30    = 131.0114n   0:wl31    = 131.0114n   0:wl32    = 131.0114n
+ +  0:wl33    = 131.0114n   0:wl34    = 131.0114n   0:wl35    = 131.0114n
+ +  0:wl36    = 131.0114n   0:wl37    = 131.0114n   0:wl38    = 131.0114n
+ +  0:wl39    = 131.0114n   0:wl4     = 131.0114n   0:wl40    = 131.0114n
+ +  0:wl41    = 131.0114n   0:wl42    = 131.0114n   0:wl43    = 131.0114n
+ +  0:wl44    = 131.0114n   0:wl45    = 131.0114n   0:wl46    = 131.0114n
+ +  0:wl47    = 131.0114n   0:wl48    = 131.0114n   0:wl49    = 131.0114n
+ +  0:wl5     = 131.0114n   0:wl50    = 131.0114n   0:wl51    = 131.0114n
+ +  0:wl52    = 131.0114n   0:wl53    = 131.0114n   0:wl54    = 131.0114n
+ +  0:wl55    = 131.0114n   0:wl56    = 131.0114n   0:wl57    = 131.0114n
+ +  0:wl58    = 131.0114n   0:wl59    = 131.0114n   0:wl6     = 131.0114n
+ +  0:wl60    = 131.0114n   0:wl61    = 131.0114n   0:wl62    = 131.0114n
+ +  0:wl63    = 131.0114n   0:wl7     = 131.0114n   0:wl8     = 131.0114n
+ +  0:wl9     = 131.0114n   1:dec0    = 132.7714n   1:dec1    = 132.7240n
+ +  1:dec10   = 132.7237n   1:dec11   = 132.7237n   1:dec12   = 132.7237n
+ +  1:dec13   = 132.7237n   1:dec14   = 132.7237n   1:dec15   = 132.7237n
+ +  1:dec16   = 132.7359n   1:dec17   = 132.7237n   1:dec18   = 132.7237n
+ +  1:dec19   = 132.7237n   1:dec2    = 132.7240n   1:dec20   = 132.7237n
+ +  1:dec21   = 132.7237n   1:dec22   = 132.7237n   1:dec23   = 132.7237n
+ +  1:dec24   = 132.7359n   1:dec25   = 132.7237n   1:dec26   = 132.7237n
+ +  1:dec27   = 132.7237n   1:dec28   = 132.7237n   1:dec29   = 132.7237n
+ +  1:dec3    = 132.7240n   1:dec30   = 132.7237n   1:dec31   = 132.7237n
+ +  1:dec32   = 132.7359n   1:dec33   = 132.7237n   1:dec34   = 132.7237n
+ +  1:dec35   = 132.7237n   1:dec36   = 132.7237n   1:dec37   = 132.7237n
+ +  1:dec38   = 132.7237n   1:dec39   = 132.7237n   1:dec4    = 132.7240n
+ +  1:dec40   = 132.7359n   1:dec41   = 132.7237n   1:dec42   = 132.7237n
+ +  1:dec43   = 132.7237n   1:dec44   = 132.7237n   1:dec45   = 132.7237n
+ +  1:dec46   = 132.7237n   1:dec47   = 132.7237n   1:dec48   = 132.7359n
+ +  1:dec49   = 132.7237n   1:dec5    = 132.7240n   1:dec50   = 132.7237n
+ +  1:dec51   = 132.7237n   1:dec52   = 132.7237n   1:dec53   = 132.7237n
+ +  1:dec54   = 132.7237n   1:dec55   = 132.7237n   1:dec56   = 132.7359n
+ +  1:dec57   = 132.7237n   1:dec58   = 132.7237n   1:dec59   = 132.7237n
+ +  1:dec6    = 132.7240n   1:dec60   = 132.7237n   1:dec61   = 132.7237n
+ +  1:dec62   = 132.7237n   1:dec63   = 132.7237n   1:dec7    = 132.7240n
+ +  1:dec8    = 132.7359n   1:dec9    = 132.7237n   2:a1b     = 699.9998m
+ +  2:a2b     = 699.9998m   2:a3b     = 699.9998m   2:a4b     = 699.9998m
+ +  2:a5b     = 699.9998m   2:a6b     = 699.9998m   2:dec_n0  = 699.9904m
+ +  2:dec_n1  = 699.9998m   2:dec_n10 = 699.9999m   2:dec_n11 = 699.9999m
+ +  2:dec_n12 = 699.9999m   2:dec_n13 = 699.9999m   2:dec_n14 = 699.9999m
+ +  2:dec_n15 = 699.9999m   2:dec_n16 = 699.9975m   2:dec_n17 = 699.9999m
+ +  2:dec_n18 = 699.9999m   2:dec_n19 = 699.9999m   2:dec_n2  = 699.9998m
+ +  2:dec_n20 = 699.9999m   2:dec_n21 = 699.9999m   2:dec_n22 = 699.9999m
+ +  2:dec_n23 = 699.9999m   2:dec_n24 = 699.9975m   2:dec_n25 = 699.9999m
+ +  2:dec_n26 = 699.9999m   2:dec_n27 = 699.9999m   2:dec_n28 = 699.9999m
+ +  2:dec_n29 = 699.9999m   2:dec_n3  = 699.9998m   2:dec_n30 = 699.9999m
+ +  2:dec_n31 = 699.9999m   2:dec_n32 = 699.9975m   2:dec_n33 = 699.9999m
+ +  2:dec_n34 = 699.9999m   2:dec_n35 = 699.9999m   2:dec_n36 = 699.9999m
+ +  2:dec_n37 = 699.9999m   2:dec_n38 = 699.9999m   2:dec_n39 = 699.9999m
+ +  2:dec_n4  = 699.9998m   2:dec_n40 = 699.9975m   2:dec_n41 = 699.9999m
+ +  2:dec_n42 = 699.9999m   2:dec_n43 = 699.9999m   2:dec_n44 = 699.9999m
+ +  2:dec_n45 = 699.9999m   2:dec_n46 = 699.9999m   2:dec_n47 = 699.9999m
+ +  2:dec_n48 = 699.9975m   2:dec_n49 = 699.9999m   2:dec_n5  = 699.9998m
+ +  2:dec_n50 = 699.9999m   2:dec_n51 = 699.9999m   2:dec_n52 = 699.9999m
+ +  2:dec_n53 = 699.9999m   2:dec_n54 = 699.9999m   2:dec_n55 = 699.9999m
+ +  2:dec_n56 = 699.9975m   2:dec_n57 = 699.9999m   2:dec_n58 = 699.9999m
+ +  2:dec_n59 = 699.9999m   2:dec_n6  = 699.9998m   2:dec_n60 = 699.9999m
+ +  2:dec_n61 = 699.9999m   2:dec_n62 = 699.9999m   2:dec_n63 = 699.9999m
+ +  2:dec_n7  = 699.9998m   2:dec_n8  = 699.9975m   2:dec_n9  = 699.9999m
+ +  2:pd_hi0  = 699.9997m   2:pd_hi1  = 139.9365n   2:pd_hi2  = 139.9604n
+ +  2:pd_hi3  = 139.9352n   2:pd_hi4  = 139.9828n   2:pd_hi5  = 139.9353n
+ +  2:pd_hi6  = 139.9472n   2:pd_hi7  = 139.9350n   2:pd_hi_n0= 601.5022n
+ +  2:pd_hi_n1= 699.9996m   2:pd_hi_n2= 699.9949m   2:pd_hi_n3= 699.9999m
+ +  2:pd_hi_n4= 699.9904m   2:pd_hi_n5= 699.9998m   2:pd_hi_n6= 699.9975m
+ +  2:pd_hi_n7= 699.9999m   2:pd_lo0  = 699.9998m   2:pd_lo1  = 150.4336n
+ +  2:pd_lo2  = 150.4575n   2:pd_lo3  = 150.4323n   2:pd_lo4  = 150.4800n
+ +  2:pd_lo5  = 150.4323n   2:pd_lo6  = 150.4443n   2:pd_lo7  = 150.4320n
+ +  2:pd_lo_n0= 601.5022n   2:pd_lo_n1= 699.9996m   2:pd_lo_n2= 699.9949m
+ +  2:pd_lo_n3= 699.9999m   2:pd_lo_n4= 699.9904m   2:pd_lo_n5= 699.9998m
+ +  2:pd_lo_n6= 699.9975m   2:pd_lo_n7= 699.9999m   3:mid     = 699.9998m
+ +  4:mid     = 699.9998m   5:mid     = 699.9998m   6:mid     = 699.9998m
+ +  7:mid     = 699.9998m   8:mid     = 699.9998m   9:mid     = 699.9998m
+ + 10:mid     = 699.9998m  11:mid     = 699.9998m  12:mid     = 699.9998m
+ + 13:mid     = 699.9998m  14:mid     = 699.9998m  15:mid     = 699.9998m
+ + 16:mid     = 699.9998m  17:mid     = 699.9998m  18:mid     = 699.9998m
+ + 19:mid     = 699.9998m  20:mid     = 699.9998m  21:mid     = 699.9998m
+ + 22:mid     = 699.9998m  23:mid     = 699.9998m  24:mid     = 699.9998m
+ + 25:mid     = 699.9998m  26:mid     = 699.9998m  27:mid     = 699.9998m
+ + 28:mid     = 699.9998m  29:mid     = 699.9998m  30:mid     = 699.9998m
+ + 31:mid     = 699.9998m  32:mid     = 699.9998m  33:mid     = 699.9998m
+ + 34:mid     = 699.9998m  35:mid     = 699.9998m  36:mid     = 699.9998m
+ + 37:mid     = 699.9998m  38:mid     = 699.9998m  39:mid     = 699.9998m
+ + 40:mid     = 699.9998m  41:mid     = 699.9998m  42:mid     = 699.9998m
+ + 43:mid     = 699.9998m  44:mid     = 699.9998m  45:mid     = 699.9998m
+ + 46:mid     = 699.9998m  47:mid     = 699.9998m  48:mid     = 699.9998m
+ + 49:mid     = 699.9998m  50:mid     = 699.9998m  51:mid     = 699.9998m
+ + 52:mid     = 699.9998m  53:mid     = 699.9998m  54:mid     = 699.9998m
+ + 55:mid     = 699.9998m  56:mid     = 699.9998m  57:mid     = 699.9998m
+ + 58:mid     = 699.9998m  59:mid     = 699.9998m  60:mid     = 699.9998m
+ + 61:mid     = 699.9998m  62:mid     = 699.9998m  63:mid     = 699.9998m
+ + 64:mid     = 699.9998m  65:mid     = 699.9998m  66:mid     = 699.9998m
+ + 73:n1      = 405.1674n  73:n2      = 204.6669n  75:n1      = 225.7534n
+ + 75:n2      = 114.9600n  77:n1      = 607.6826m  77:n2      = 101.7992n
+ + 79:n1      =  14.0996m  79:n2      =  25.4706n  81:n1      = 591.9652m
+ + 81:n2      = 580.7708m  83:n1      =  10.3393m  83:n2      =  10.3393m
+ + 85:n1      = 608.2007m  85:n2      =  13.2639m  87:n1      =  15.2205m
+ + 87:n2      =   3.6138m  89:n1      = 405.1674n  89:n2      = 204.6669n
+ + 91:n1      = 225.7534n  91:n2      = 114.9600n  93:n1      = 607.6826m
+ + 93:n2      = 101.7992n  95:n1      =  14.0996m  95:n2      =  25.4706n
+ + 97:n1      = 591.9652m  97:n2      = 580.7708m  99:n1      =  10.3393m
+ + 99:n2      =  10.3393m 101:n1      = 608.2007m 101:n2      =  13.2639m
+ +103:n1      =  15.2205m 103:n2      =   3.6138m 105:n1      = 591.9652m
+ +105:n2      = 580.7708m 107:n1      =  10.3394m 107:n2      =  10.3393m
+ +109:n1      =  10.3394m 109:n2      =  10.3393m 111:n1      =  10.3394m
+ +111:n2      =  10.3393m 113:n1      =  10.3394m 113:n2      =  10.3393m
+ +115:n1      =  10.3394m 115:n2      =  10.3393m 117:n1      =  10.3394m
+ +117:n2      =  10.3393m 119:n1      =  10.3394m 119:n2      =  10.3393m
+ +121:n1      = 608.2007m 121:n2      =  13.2639m 123:n1      =  15.2205m
+ +123:n2      =   3.6138m 125:n1      =  15.2205m 125:n2      =   3.6138m
+ +127:n1      =  15.2205m 127:n2      =   3.6138m 129:n1      =  15.2205m
+ +129:n2      =   3.6138m 131:n1      =  15.2205m 131:n2      =   3.6138m
+ +133:n1      =  15.2205m 133:n2      =   3.6138m 135:n1      =  15.2205m
+ +135:n2      =   3.6138m 137:n1      = 608.2007m 137:n2      =  13.2639m
+ +139:n1      =  15.2205m 139:n2      =   3.6138m 141:n1      =  15.2205m
+ +141:n2      =   3.6138m 143:n1      =  15.2205m 143:n2      =   3.6138m
+ +145:n1      =  15.2205m 145:n2      =   3.6138m 147:n1      =  15.2205m
+ +147:n2      =   3.6138m 149:n1      =  15.2205m 149:n2      =   3.6138m
+ +151:n1      =  15.2205m 151:n2      =   3.6138m 153:n1      = 608.2007m
+ +153:n2      =  13.2639m 155:n1      =  15.2205m 155:n2      =   3.6138m
+ +157:n1      =  15.2205m 157:n2      =   3.6138m 159:n1      =  15.2205m
+ +159:n2      =   3.6138m 161:n1      =  15.2205m 161:n2      =   3.6138m
+ +163:n1      =  15.2205m 163:n2      =   3.6138m 165:n1      =  15.2205m
+ +165:n2      =   3.6138m 167:n1      =  15.2205m 167:n2      =   3.6138m
+ +169:n1      = 608.2007m 169:n2      =  13.2639m 171:n1      =  15.2205m
+ +171:n2      =   3.6138m 173:n1      =  15.2205m 173:n2      =   3.6138m
+ +175:n1      =  15.2205m 175:n2      =   3.6138m 177:n1      =  15.2205m
+ +177:n2      =   3.6138m 179:n1      =  15.2205m 179:n2      =   3.6138m
+ +181:n1      =  15.2205m 181:n2      =   3.6138m 183:n1      =  15.2205m
+ +183:n2      =   3.6138m 185:n1      = 608.2007m 185:n2      =  13.2639m
+ +187:n1      =  15.2205m 187:n2      =   3.6138m 189:n1      =  15.2205m
+ +189:n2      =   3.6138m 191:n1      =  15.2205m 191:n2      =   3.6138m
+ +193:n1      =  15.2205m 193:n2      =   3.6138m 195:n1      =  15.2205m
+ +195:n2      =   3.6138m 197:n1      =  15.2205m 197:n2      =   3.6138m
+ +199:n1      =  15.2205m 199:n2      =   3.6138m 201:n1      = 608.2007m
+ +201:n2      =  13.2639m 203:n1      =  15.2205m 203:n2      =   3.6138m
+ +205:n1      =  15.2205m 205:n2      =   3.6138m 207:n1      =  15.2205m
+ +207:n2      =   3.6138m 209:n1      =  15.2205m 209:n2      =   3.6138m
+ +211:n1      =  15.2205m 211:n2      =   3.6138m 213:n1      =  15.2205m
+ +213:n2      =   3.6138m 215:n1      =  15.2205m 215:n2      =   3.6138m
+ +217:n1      = 608.2007m 217:n2      =  13.2639m 219:n1      =  15.2205m
+ +219:n2      =   3.6138m 221:n1      =  15.2205m 221:n2      =   3.6138m
+ +223:n1      =  15.2205m 223:n2      =   3.6138m 225:n1      =  15.2205m
+ +225:n2      =   3.6138m 227:n1      =  15.2205m 227:n2      =   3.6138m
+ +229:n1      =  15.2205m 229:n2      =   3.6138m 231:n1      =  15.2205m
+ +231:n2      =   3.6138m
+
+ ******
+ * ------------------------------------------------------------------
+
+ ****** transient analysis tnom=  25.000 temp=  25.000 ******
+ wl0_c0= 651.8197m
+ wl1_c0= 130.9664n
+ wl63_c0= 131.0110n
+ wl0_tr= 199.7966p  targ= 631.4803p   trig= 431.6837p
+ wl1_c1= 651.8123m
+ wl0_c1= 154.6423n
+ wl63_c2= 648.3007m
+ wl0_c2= 131.0274n
+ wl62_c2= 130.8018n
+ wl0_c3= 126.4334n
+ wl63_c3= 590.6830n
+
+          ***** job concluded
+ ******  
+ * ------------------------------------------------------------------
+
+ ****** job statistics summary tnom=  25.000 temp=  25.000 ******
+  
+ ******  Machine Information  ******
+ CPU:
+ model name	: AMD EPYC 7713 64-Core Processor
+ cpu MHz	: 1500.000
+  
+ OS:
+ Linux version 3.10.0-1160.88.1.el7.x86_64 (mockbuild@kbuilder.bsys.centos.org) (gcc version 4.8.5 20150623 (Red Hat 4.8.5-44) (GCC) ) #1 SMP Tue Mar 7 15:41:52 UTC 2023
+
+
+  ******  HSPICE Threads Information  ******
+
+  Command Line Threads Count :     1
+  Available CPU Count        :   256
+  Actual Threads Count       :     1
+
+
+  ******  Circuit Statistics  ******
+  # nodes       =     464 # elements   =    1141
+  # resistors   =     160 # capacitors =      64 # inductors   =       0
+  # mutual_inds =       0 # vccs       =       0 # vcvs        =       0
+  # cccs        =       0 # ccvs       =       0 # volt_srcs   =       9
+  # curr_srcs   =       0 # diodes     =       0 # bjts        =       0
+  # jfets       =       0 # mosfets    =     908 # U elements  =       0
+  # T elements  =       0 # W elements =       0 # B elements  =       0
+  # S elements  =       0 # P elements =       0 # va device   =       0
+  # vector_srcs =       0 # N elements =       0
+
+
+  ******  Runtime Statistics (seconds)  ******
+
+  analysis           time    # points   tot. iter  conv.iter
+  op point           0.10           1          19
+  transient          1.25        4001         938         340 rev=        13
+  readin             0.03
+  errchk             0.03
+  setup              0.02
+  output             0.00
+
+
+           peak memory used        410.85 megabytes
+           total cpu time            1.45 seconds
+           total elapsed time        1.61 seconds
+           job started at     23:27:19 06/27/2026
+           job ended   at     23:27:21 06/27/2026
+           job total runtime         1.61 seconds
+
+
+ lic: Release hspice token(s) 
+ lic: total license checkout elapse time:        0.15(s)

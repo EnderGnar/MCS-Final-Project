@@ -77,6 +77,18 @@ def gen_globals():
 
 * Output latch (B.5): transmission-gate D-latch; min TG size.
 .param NFIN_OL        = 1         $ output-latch TG NMOS and PMOS
+
+* ---- Task C: row decoder + WL driver sizing (fin counts) -----------------
+* 3-input NAND (nand3): PMOS parallel (1 fin each OK); NMOS series-stacked
+* (2 fins each to recover drive strength lost from the 3-deep series stack).
+.param NFIN_ND3_P     = 1         $ nand3 PMOS fins (parallel pull-up)
+.param NFIN_ND3_N     = 2         $ nand3 NMOS fins (series-stacked, boosted)
+
+* WL driver output stage: sized to drive C_WL = 30 fF within the WL-pulse
+* window.  4 fins at ASAP7 gives Ron ~ 10 kohm; tau = 10k * 30f = 300 ps,
+* comfortably within a 500 ps WL-enable window inside the 1 ns cycle.
+.param NFIN_WLD_P     = 4         $ WL driver output PMOS fins
+.param NFIN_WLD_N     = 4         $ WL driver output NMOS fins
 """
     C.write_file(os.path.join(C.PARAMS, "globals.inc"), txt, "gen_env")
 
