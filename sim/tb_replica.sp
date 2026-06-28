@@ -93,5 +93,7 @@ XCTRL  clk  en_in  wen
 * [Part 2 cycle 3 spot] Disabled: en LOW when en_in=0.
 .measure tran en_c3     FIND v(en)    AT=4500p
 
+.print tran v(wl_rep) v(bl_rep1) v(done1)
+.print tran v(clk) v(en) v(sae) v(wr_en)
 .option post=2 nomod
 .end

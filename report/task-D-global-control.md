@@ -67,3 +67,23 @@ discharge time before the sense amp fires (adequate for ≥100 mV differential
 at `C_BL = 50 fF`, `I_cell ≈ 25 µA`). To make the replica column (Task E)
 the *primary* SAE trigger, increase `N_SAE` in `gen/gen_control.py` until
 `sae_del` delay exceeds `done_rise_dly` (~275 ps at TT).
+
+## Waveform
+
+![Task D waveform](../sim/plots/wave_control.png)
+
+**Reading the waveform.** Six signals over four 1 ns clock cycles (READ / READ /
+WRITE / DISABLED). Dashed vertical lines mark cycle boundaries.
+
+- **CLK** — 1 GHz clock, 50% duty cycle. All downstream signals derive from its
+  rising edge.
+- **PCB** — rises a few ps after CLK (2 INV delays, ~11 ps); gates precharge off
+  so BLs are free to develop differential during the read phase.
+- **EN** — rises ~19 ps after CLK (4 INV delays), slightly after PCB to ensure
+  no WL asserts while the precharge is still active (7.7 ps non-overlap margin).
+- **SAE** — fires ~82 ps after EN via the 20-inverter delay chain; present only
+  in READ cycles. In cycle 3 (DISABLED) EN is low so SAE is suppressed entirely.
+- **WR_EN** — asserts only in cycle 2 (WRITE, WEN=1); gates the write driver.
+  Mutually exclusive with SAE — the `rd` flag prevents them from overlapping.
+- **CLK_LAT** — narrow pulse ~30 ps after SAE; captures the sense-amp output
+  into the output latch. Absent in the WRITE and DISABLED cycles.

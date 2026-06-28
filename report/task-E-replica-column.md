@@ -56,6 +56,34 @@ At ASAP7 7 nm TT 0.7 V the N_SAE = 10-pair (20 INV) delay chain runs fast
 (in `gen/gen_control.py`) until `sae_del` ≥ `done_rise_dly`; then the replica
 path is the primary trigger and the chain is a slow-corner backup.
 
+## Waveform
+
+![Task E waveform](../sim/plots/wave_replica.png)
+
+**Reading the waveform.** The dash-dot vertical line at 1 ns separates the two
+parts of the testbench; the annotation at the top labels them.
+
+**Part 1 — Standalone replica column (0 – 1 ns)**
+
+- **WL_REP** — asserts at 100 ps, stays HIGH for the rest of part 1 (persistent
+  read; no precharge between parts).
+- **BL_REP1** — discharges continuously once WL_REP asserts. The replica
+  capacitor is 15 fF (vs 50 fF on the main BLs) so discharge is ~3× faster.
+- **DONE1** — the output of the min-size inverter whose threshold is VDD/2.
+  Rises at ~375 ps when BL_REP1 crosses 350 mV (≈ VDD/2), confirming the
+  275 ps rise-delay measurement. Once HIGH it stays HIGH because BL_REP1
+  keeps discharging (no precharge in this standalone test).
+
+**Part 2 — Control integration (1 – 5 ns)**
+
+- **CLK / EN** — standard 1 GHz clock and the derived EN signal; EN is suppressed
+  in cycle 3 (disabled).
+- **SAE** — fires in READ cycles 0 and 1 (driven by the pulsed `rep_done` stimulus
+  that simulates what the replica column would deliver each cycle). Absent in
+  the WRITE (cycle 2) and DISABLED (cycle 3) cycles.
+- **WR_EN** — asserts only in cycle 2 (WRITE), confirming the write path is
+  correctly gated.
+
 ## Files
 
 | File | Role |

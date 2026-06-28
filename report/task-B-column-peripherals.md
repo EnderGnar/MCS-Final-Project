@@ -54,3 +54,28 @@ to precharge — the latch already captured Q=0 at 490 ps before SAE turned off.
 
 Write driver correctly collapses dblb0 to 133 mV while dbl0 stays near VDD,
 giving a 548 mV differential — sufficient to flip a bitcell.
+
+## Waveform
+
+![Task B waveform](../sim/plots/wave_column_block.png)
+
+**Reading the waveform.** Three labelled phases (dashed boundaries at 700 ps and 1000 ps):
+
+**READ (0 – 700 ps)**
+- **PCB** stays HIGH (precharge transistors off; BLs float).
+- **SAE** pulses HIGH at 200 ps; the sense amp resolves the differential.
+- **CLK_LAT** fires at 400 ps to capture the SA output into the output latch.
+- **BL0** discharges ~60 mV below VDD (15 µA current source simulates the
+  access-NMOS read current); **BLb0** stays flat — the differential drives SOUT0.
+- **SOUT0** (SA output) drops to ~0 V when SAE fires, confirming the stored-0
+  is resolved; it recovers after SAE deasserts.
+- **Q0** is captured at ~0 V by the latch while CLK_LAT is high, then held.
+
+**RECHARGE (700 – 1000 ps)**
+- **PCB** goes LOW; precharge PMOS pulls both BLs back to VDD. BL0 recovers from
+  ~640 mV to 682 mV within the 300 ps window.
+
+**WRITE (1000 – 1500 ps)**
+- **WR_EN** asserts; the write driver forces **BLb0** (via the column mux) toward VSS
+  while BL0 stays near VDD — the 548 mV differential will flip the bitcell on the
+  next WL assertion.

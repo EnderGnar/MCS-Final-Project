@@ -47,3 +47,21 @@ Four 1 ns cycles; WL load caps = `C_WL = 30 fF` per line.
 One-hot decode confirmed across addr = 0, 1, 63.  WL0 rise time 199.8 ps is
 within the 300 ps budget, leaving ≥ 300 ps for BL differential development
 within the 1 ns cycle.
+
+## Waveform
+
+![Task C waveform](../sim/plots/wave_row_block.png)
+
+**Reading the waveform.** Four 1 ns cycles separated by dashed lines; the address
+driven in each cycle is annotated at the top.
+
+- **EN** pulses HIGH during the active phase of each cycle (off during cycle 3).
+- **WL0** — rises only in cycle 0 (addr = 0), confirming correct decode; stays
+  low in cycles 1, 2, and 3. The 200 ps rise time reflects the RC of the WL
+  driver (`Rds_on × C_WL ≈ 10 kΩ × 30 fF`).
+- **WL1** — rises only in cycle 1 (addr = 1); zero in all other cycles.
+- **WL63** — rises only in cycle 2 (addr = 63); zero in all other cycles.
+
+One-hot property is visually confirmed: at any point in time, at most one WL
+is non-zero. In cycle 3, EN is suppressed and no WL asserts, showing the
+precharge-disable gating works correctly.

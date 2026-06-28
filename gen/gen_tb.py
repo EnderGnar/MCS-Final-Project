@@ -48,6 +48,7 @@ Cload out 0 1f
 .measure tran tr_out TRIG v(out) VAL='0.1*VDD' RISE=1 TARG v(out) VAL='0.9*VDD' RISE=1
 .measure tran tf_out TRIG v(out) VAL='0.9*VDD' FALL=1 TARG v(out) VAL='0.1*VDD' FALL=1
 
+.print tran v(in) v(out)
 .option post=2 nomod
 .end
 """
@@ -149,6 +150,7 @@ def gen_tb_array():
     lines.append(".measure tran blb2_min MIN  v(blb2) FROM=0 TO=1n")
     lines.append("")
 
+    lines.append(".print tran v(wl0) v(bl0) v(blb0) v(bl1) v(blb1) v(bl2)")
     lines.append(".option post=2 nomod")
     lines.append(".end")
 
@@ -368,6 +370,8 @@ def gen_tb_column_block():
         ps(T_WR_ON + 100)))
     lines.append("")
 
+    lines.append(".print tran v(pcb) v(sae) v(clk_lat) v(wr_en) v(bl0) v(blb0)")
+    lines.append(".print tran v(XCOL.sout0) v(q0)")
     lines.append(".option post=2 nomod")
     lines.append(".end")
 
@@ -536,6 +540,7 @@ def gen_tb_row_block():
     lines.append(".measure tran wl63_c3   FIND v(wl63) AT={}".format(ps(t3)))
     lines.append("")
 
+    lines.append(".print tran v(en) v(wl0) v(wl1) v(wl63)")
     lines.append(".option post=2 nomod")
     lines.append(".end")
 
@@ -687,6 +692,7 @@ def gen_tb_control():
     lines.append(".measure tran pcb_c3    FIND v(pcb)     AT={}".format(ps(t_c3)))
     lines.append("")
 
+    lines.append(".print tran v(clk) v(pcb) v(en) v(sae) v(wr_en) v(clk_lat)")
     lines.append(".option post=2 nomod")
     lines.append(".end")
 
@@ -927,6 +933,8 @@ def gen_tb_replica():
     lines.append(".measure tran en_c3     FIND v(en)    AT={}".format(ps(t_c3)))
     lines.append("")
 
+    lines.append(".print tran v(wl_rep) v(bl_rep1) v(done1)")
+    lines.append(".print tran v(clk) v(en) v(sae) v(wr_en)")
     lines.append(".option post=2 nomod")
     lines.append(".end")
 

@@ -148,5 +148,6 @@ XARR
 .measure tran bl2_min  MIN  v(bl2)  FROM=0 TO=1n
 .measure tran blb2_min MIN  v(blb2) FROM=0 TO=1n
 
+.print tran v(wl0) v(bl0) v(blb0) v(bl1) v(blb1) v(bl2)
 .option post=2 nomod
 .end

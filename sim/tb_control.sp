@@ -69,5 +69,6 @@ XCTRL clk en_in wen
 .measure tran en_c3     FIND v(en)      AT=3500p
 .measure tran pcb_c3    FIND v(pcb)     AT=3500p
 
+.print tran v(clk) v(pcb) v(en) v(sae) v(wr_en) v(clk_lat)
 .option post=2 nomod
 .end

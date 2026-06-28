@@ -181,5 +181,7 @@ XCOL
 .measure tran dblb0_wr  FIND v(XCOL.dblb0) AT=1150p
 .measure tran dv_write  FIND 'v(XCOL.dbl0)-v(XCOL.dblb0)' AT=1150p
 
+.print tran v(pcb) v(sae) v(clk_lat) v(wr_en) v(bl0) v(blb0)
+.print tran v(XCOL.sout0) v(q0)
 .option post=2 nomod
 .end

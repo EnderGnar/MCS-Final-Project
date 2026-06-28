@@ -128,5 +128,6 @@ XROW
 .measure tran wl0_c3    FIND v(wl0)  AT=3650p
 .measure tran wl63_c3   FIND v(wl63) AT=3650p
 
+.print tran v(en) v(wl0) v(wl1) v(wl63)
 .option post=2 nomod
 .end

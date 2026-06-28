@@ -36,5 +36,6 @@ Cload out 0 1f
 .measure tran tr_out TRIG v(out) VAL='0.1*VDD' RISE=1 TARG v(out) VAL='0.9*VDD' RISE=1
 .measure tran tf_out TRIG v(out) VAL='0.9*VDD' FALL=1 TARG v(out) VAL='0.1*VDD' FALL=1
 
+.print tran v(in) v(out)
 .option post=2 nomod
 .end

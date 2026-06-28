@@ -43,3 +43,19 @@ The 84 mV drop on bl2 over 1 ns comes from uninitialized cells settling to valid
 SRAM states during the simulation (cross-coupled inverters pull storage nodes from
 0 V to rail); in a real cycle the precharge phase restores BLs before each access.
 The bitcell differential of ±143.8 mV is well above the SA's required ~60 mV.
+
+## Waveform
+
+![Task A waveform](../sim/plots/wave_array.png)
+
+**Reading the waveform (top to bottom):**
+
+- **WL0** — wordline pulse from 100 ps to 600 ps (50 ps edges); all other WLs held low.
+- **BL0 / BLb0** — cell (0,0) stores **0** (q=0, qb=VDD). When WL0 asserts the
+  pull-down NMOS discharges BL0 toward VSS while BLb0 stays at VDD, producing the
+  −143.8 mV differential measured at t = 500 ps.
+- **BL1 / BLb1** — cell (0,1) stores **1** (q=VDD, qb=0). BL1 stays high while
+  BLb1 discharges, giving the symmetric +143.8 mV differential.
+- **BL2 (non-disturb)** — column 2 is on an unselected row; its WL never asserts.
+  BL2 drifts ~84 mV only because uninitialized storage nodes settle during the
+  simulation; in steady-state operation BL2 remains at VDD for the full cycle.
